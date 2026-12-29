@@ -277,6 +277,157 @@ code {
   }
 }
 
+.military-radio-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0 20px;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #7E8272;
+}
+
+.military-radio-table {
+  width: 100%;
+  min-width: 1120px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.military-radio-table th,
+.military-radio-table td {
+  vertical-align: top;
+  padding: 8px;
+  border: 1px solid #7E8272;
+  overflow-wrap: anywhere;
+}
+
+.military-radio-table th {
+  background: #c9ccb9;
+  text-align: left;
+}
+
+.military-radio-table td:first-child,
+.military-radio-table th:first-child {
+  width: 90px;
+  font-weight: bold;
+}
+
+.military-radio-photo {
+  width: 118px;
+  text-align: center;
+}
+
+.military-radio-photo .military-radio-thumb {
+  width: 100%;
+  height: 82px;
+  padding: 3px;
+  border: 1px solid #7E8272;
+  background: #ECEEE6;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.military-radio-photo .military-radio-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.military-radio-photo figcaption {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.military-radio-cell-photo {
+  display: block;
+  width: 76px;
+  height: 54px;
+  margin: 7px 0 0;
+  padding: 2px;
+  border: 1px solid #7E8272;
+  background: #ECEEE6;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.military-radio-cell-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.military-radio-modal {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(10, 12, 10, 0.94);
+  color: #fff;
+}
+
+.military-radio-modal::backdrop {
+  background: rgba(10, 12, 10, 0.94);
+}
+
+.military-radio-modal-content {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  box-sizing: border-box;
+  padding: 12px;
+}
+
+.military-radio-modal-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.military-radio-modal-close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 24px;
+  line-height: 40px;
+  cursor: pointer;
+}
+
+.military-radio-modal-image-wrap {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.military-radio-modal-image {
+  max-width: 100%;
+  max-height: calc(100dvh - 150px);
+  object-fit: contain;
+}
+
+.military-radio-modal-footer {
+  max-width: 900px;
+  justify-self: center;
+  text-align: center;
+  line-height: 1.4;
+  padding: 8px 12px 16px;
+}
+
+.military-radio-modal-footer a {
+  color: #fff;
+  text-decoration: underline;
+  font-weight: bold;
+}
+
     </style>
 </head>
 <body>
@@ -364,27 +515,22 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
 
 </br></br>
 1. Портрети вчених:
-   - Майкл Фарадей
-   - Джеймс Максвелл
-   - Реджинальд Фессенден
-   - Джон Флемінг
    - Лі де Форест
    - Едвін Армстронг
 </br></br>
 2. експериментальні установки:
-   - лабораторні установки Герца з передавачем і приймачем
    - перший іскровий передавач
    - дуговий передавач
    - когерер як приймач
 </br></br>
-3. Перша трансатлантична передача Марконі:
-   - повітряний змій з антеною
+3. Трансатлантична передача Марконі:
+   [можливо хтось робив реконструкцію],
    - схема або ілюстрація першої трансатлантичної станції
 </br></br>
 4. Перші радіопередавачі та приймачі:
    - радіо 1900–1910-х років
    - лампове радіо
-   - конструкція перших AM-передавачів (взяти з сайту radiohistory)
+   - конструкція перших AM-передавачів (взяти з сайту radiohistory + фото із радіо музеїв)
 </br></br>
 5. Еволюція електронної лампи:
    - діод Флемінга
@@ -414,31 +560,29 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
     - українські радіоаматори, старі журнали чи книги з радіо(посилання на архіви)
 </br></br>
 12. Антени та кабелі:
-    - старі радіоантени
     - змій-антена Марконі
     - морські антени та корабельні радіостанції
 </br></br>
-13. Додатково:
-    - фото старих радіоплакатів або реклами
+13. 
+    - фото старих радіоплакатів або реклами(historyradio.com)
     - ілюстрації раннього телеграфу
     - історичні карти радіомереж чи трансатлантичних маршрутів
 </br></br>
-> 
- на фотостоках з категоріями “historical radio”, “radio broadcasting 1920s”, “vintage radio equipment”.
---------------------</br></br>
+> “historical radio”, “radio broadcasting 1920s”, “vintage radio equipment”. - нехай ші шукає
+--------------------
+</br></br>
 
-Чи слід розділяти радіо як засіб масової комунікації і радіозвязок як технологію з наукової точки зору. </br></br>
+радіо як засіб масової комунікації і радіозвязок як технологія
+</br></br>
 
 [промпт для погодження означень - електомагнітні явища. радіозвязок. підстава називати 
-явише радіозвязком, електромагнітні імпульси. в чому різниця і схожість. 
-Про радіозвязок для массової комунікації і радіозвязок з наукової точки зору.
-]
+явише радіозвязком, електромагнітні імпульси. в чому різниця і схожість.
 
 <h3>Вступне слово</h3>
 
 Вашій увазі серія статтей про історію радіозв’язку. 
 Статті носять оглядовий характер щоб читач міг отримати 
-уявлення про розвиток цієї технології.</br></br>
+уявлення про розвиток цієї технології та її вплив</br></br>
 
 
 Історія радіозв'язку ч.2 - про радіотехніку та радіозвязок 
@@ -450,10 +594,10 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
 Про матеріали та їх використання. еволюція кабелів. антент. як змінювалось використовування матеріалів.
 періоди . технології . іновації. </br></br>
 
-Робити розділ підсумки(які сумки і після чого висновки?) для кожнї статті. 
+ Розділ підсумки(які сумки і після чого висновки?) для кожнї статті. 
  Фото Перших радіо і для кожного етапу. 
 радіо і телеграф прискорили поширення інформації і змінили світ. 
-Задача статтей задача окреслити основні періоди та етапи 
+Задача статтей окреслити основні періоди та етапи 
 пов’язані з винаходами та інноваціями
 в області радіозвязку. 
 </br></br>
@@ -527,10 +671,10 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
 
 Герц скептично ставився до практичного застосування радіохвиль.
  Коли його запитали про їх корисність, він відповів:
-“Це абсолютно марно… це лише експеримент, який доводить, 
+“Це абсолютно марно… це лише експеримент, який доводить
 що маестро Максвелл був правий”. Герц помилково вважав, 
 що радіохвилі не можуть поширюватися на великі відстані. 
-Область фізики яка це досліджує радіохвилі - електродинаміка(?).
+Область фізики яка це досліджує радіохвилі - електродинаміка.
 <br><br>
 
  На початоку XX століття 1890-1910-ті: Перші практичні досягнення.
@@ -542,7 +686,7 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
 <br><br>
 
 <em>12 грудня 1901 року, Марконі та його помічник 
-Джордж Кемп підтвердили прийом перших трансатлантичних радіосигналів - це була азбука Морзе. 
+Джордж Кемп підтвердили прийом перших трансатлантичних радіосигналів - це була абетка Морзе. 
 За допомогою телефонного приймача та дротяної антени, 
 антена трималася на повітряному змії(висота приб. 100 метрів), 
 
@@ -602,20 +746,13 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
     alt="marconi and assistant"
     class="responsive-img" >
 </div>
-Рис. 1
-<!-- ### РИС_1 -->
-<div class="image-wrapper">
-  <img src="../info/istoria-radio/fessenden1.jpg"
-    alt="marconi and assistant"
-    class="responsive-img" >
-</div>
 <br><br>
 
 <br><br>
 Отже в 1900–1906 роках винайдена технологія амплітудної модуляції - AM,
 передачі звуку через радіохвилі за допомогою АМ, 
 <br><br>
-В 1910–1920-ті роки — AM стає стандартом радіомовлення у світі аж до 30х років.
+В 1910–1920-ті роки — AM стає стандартом радіомовлення у світі, аж до 30-х років.
 <br><br>
 
 
@@ -631,15 +768,6 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
     class="responsive-img" >
 </div>
 <br><br>
-Рис. 1
-<!-- ### РИС_1 -->
-<div class="image-wrapper">
-  <img src="../info/istoria-radio/fleming-diod.avif"
-    alt="fleming diod"
-    class="responsive-img" >
-</div>
-<br><br>
-
 
 [як винахідник лампи з термокатодом 
 — першої електронної лампи, що отримала назву «кенотрон» або «електровакуумний діод», у 1904 році.
@@ -654,13 +782,13 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
 [електродинаміка та інші розділи фізики]. коли відділилась від фізики).
 <br><br>
 
-Комерційне використання радіо для морського зв’язку почалось В 1910-ті, 
+Комерційне використання радіо для морського зв’язку почалось в 1910-ті, 
 рятувальних операцій(Треба приклади де і як. 
 Хто розробляв протоколи роботи зі звязком хто був прикладом?)
 <br><br>
 
-Військове застосування радіотехніки для звязку в першу світову - польові радіостанції. 
-Створення перших радарів 30ті–40ві польові радіостанції, 
+Військове застосування радіотехніки для звязку в першу світову - польові радіостанції
+Створення перших радарів 30ті–40ві, 
 ця тема буде розглянута в окремій статті[Посилання].
 <br><br>
 
@@ -707,26 +835,26 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
 
 розвиток телебачення (1930–1950-ті)
  Німеччина та Італія — використовували радіо для політичної агітації. 
-
+(Перші заводи на території України, Харків, Київ, Львів, Одеса)
 <br><br>
 У 1933 році Едвін Армстронг винайшов частотну модуляцію(FM), 
 яка забезпечувала кращу якість звуку(фото). 
 1936 — перше регулярне ТБ (BBC, Велика Британія) + фото перших телевізорів.
 1939 — телетрансляції в США (NBC). 
 <br><br>
-Рис. 1
+Рис. 2
 <!-- ### РИС_1 -->
 <div class="image-wrapper">
   <img src="../info/istoria-radio/armstrong.jpg"
-    alt="fleming diod"
+    alt="armstrong"
     class="responsive-img" >
 </div>
 <br><br>
-Рис. 1
+Рис. 2
 <!-- ### РИС_1 -->
 <div class="image-wrapper">
-  <img src="../info/istoria-radio/armstrong2.jpg"
-    alt="fleming diod"
+  <img src="../info/istoria-radio/armstrong2.jpeg"
+    alt="armstrong"
     class="responsive-img" >
 </div>
 <br><br>
@@ -745,7 +873,7 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
 <h2>1.3. 1940-ві – 1950-ті – воєнні та післявоєнні технології, виникнення ТБ. </h2>
 Активне використання радіотехніки у Другій світовій війні 
 (радари, радіонавігація, системи зв’язку), організація військового звязку. Більш детально 
-про звязок під час другої світової війни буде в статтій про військовий радіозвязок.
+про звязок під час другої світової війни буде в статтій про військовий звязок.
 <br><br>
 
  1950-ті: масове поширення телевізійного мовлення, яке є частиною 
@@ -781,7 +909,7 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
 
  Висновки: Можливості радіо охопили масову 
   інформацію та музику,
-  ТБ стає головним каналом візуальної інформації.
+  ТБ - канал візуальної інформації.
   Формується нова масова культура, реклама, візуальні новини. 
  Вплив телебачення на політику (дебати, виступи лідерів тощо).<br><br>
 
@@ -801,12 +929,11 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
 
 [2.0]  Початок цифрової і космічної ери
 
-<h2>2.1. Транзисторна революція (1950-1970 рр.) 
-  Транзисторний і мікроелектронний етап (1950–1970-ті) 1950–1960-ті</h2>
+<h2>2.1. Транзистори і мікроелектроніка  (1950–1970-ті)</h2>
 
 Винайдення транзистора в Bell Labs у 1947 (Джон Бардін, Волтер Браттейн, Вільям Шоклі),
 що замінив громіздкі лампи й зробив радіо компактнішим
-(Фото сімки яка заснувала кремнієву долину, Замітки по транзисторам чекнути).
+(Замітки по транзисторам чекнути).
  <br><br>
 
 Рис. 1
@@ -817,6 +944,8 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
     class="responsive-img" >
 </div>
 <br><br>
+
+[STOPSTOPSTOP]
 
 1947 року
  Винахід транзистора кардинально змінив радіотехніку.[ФОТО]
@@ -1225,7 +1354,9 @@ https://youtu.be/AzvxefRDT84?si=K8T-wyrbUWytaaEa
  Декілька слів про FHSS і військове походження Wi-Fi.
 Основою Wi-Fi стала технологія частотного стрибкоподібного розширення 
 спектру (FHSS/ППРЧ, frequency hopping spread spectrum), яка була
-розроблена Хайді Ламарр і Джорджем Антейлом у 1940-х для керування торпедами,
+розроблена Хайді Ламарр
+(<a href="https://x.com/0xyouyu/status/2134564712079663191?a=AVnwu7zsEEjur61J2H8&s=35">link</a> 
+і Джорджем Антейлом у 1940-х для керування торпедами,
  ппрч захищала від глушіння і перехоплення радіокеровані торпеди. 
 Пізніше DARPA доопрацювала цю ідею для безпечного зв’язку. 
 Сучасний Wi-Fi з’явився в 1990-х але його корені у військових дослідженнях.
@@ -1390,6 +1521,194 @@ IoT – інтеграція з розвідувальними системам�
 У Першій і Другій світовій війнах американські військові використовували мову індіанців-навахо 
 як усний шифр — її не могли розшифрувати німці чи японці. Радіооператори-навахо стали легендарними «wind talkers».
  </br></br>
+
+<h3>Основні військові радіостанції та виробники</h3>
+<p>
+У таблиці наведено типові та найвідоміші радіостанції різних етапів XX століття.
+Назви наводяться переважно за американською, радянською або національною системою позначень;
+одна і та сама країна могла випускати кілька поколінь радіо для схожих задач.
+</p>
+
+<div class="military-radio-table-wrap">
+<table class="military-radio-table">
+  <thead>
+    <tr>
+      <th>Країна</th>
+      <th>Фото радіостанції</th>
+      <th>Танки та бронетехніка</th>
+      <th>Авіація</th>
+      <th>Морські сили</th>
+      <th>Піхота і портативні рації</th>
+      <th>Інший військовий транспорт</th>
+      <th>Основні виробники та заводи</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>США</td>
+      <td class="military-radio-photo">
+        <figure>
+          <button type="button" class="military-radio-thumb"
+            data-full="https://upload.wikimedia.org/wikipedia/commons/e/e8/SCR-300_battery-powered_FM_voice_receiver_transmitter%2C_Motorola%2C_1940_-_National_Electronics_Museum_-_DSC00176.JPG"
+            data-caption="SCR-300 — переносна радіостанція Motorola, яку армія США використовувала під час Другої світової війни."
+            data-source="https://en.wikipedia.org/wiki/SCR-300"
+            aria-label="Відкрити фотографію SCR-300 на весь екран">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/SCR-300_battery-powered_FM_voice_receiver_transmitter%2C_Motorola%2C_1940_-_National_Electronics_Museum_-_DSC00176.JPG/330px-SCR-300_battery-powered_FM_voice_receiver_transmitter%2C_Motorola%2C_1940_-_National_Electronics_Museum_-_DSC00176.JPG"
+              alt="SCR-300 — американська переносна радіостанція" loading="lazy">
+          </button>
+          <figcaption>SCR-300</figcaption>
+        </figure>
+      </td>
+      <td>SCR-508, SCR-528, AN/VRC-12, AN/VRC-46.</td>
+      <td>SCR-274N/AN/ARC-5, AN/ARC-27, AN/ARC-164.</td>
+      <td>SCR-299, AN/SRC-6, AN/SRC-23, AN/URC-32.</td>
+      <td>SCR-536 «Walkie-Talkie», SCR-300 «Backpack radio», AN/PRC-77.</td>
+      <td>AN/GRC-9, AN/VRC-12 для вантажівок і командних машин.</td>
+      <td>RCA, Motorola, Philco, GE, Western Electric, Bendix; заводи Fort Wayne, Schaumburg і Lowell.</td>
+    </tr>
+    <tr>
+      <td>СРСР</td>
+      <td class="military-radio-photo">
+        <figure>
+          <button type="button" class="military-radio-thumb"
+            data-full="https://upload.wikimedia.org/wikipedia/commons/6/64/R-105M_-_4thTankDivisionOpenDay17p2-36.jpg"
+            data-caption="Р-105М — радянська переносна УКХ радіостанція, призначена для польового зв’язку."
+            data-source="https://commons.wikimedia.org/wiki/File:R-105M_-_4thTankDivisionOpenDay17p2-36.jpg"
+            aria-label="Відкрити фотографію Р-105М на весь екран">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/R-105M_-_4thTankDivisionOpenDay17p2-36.jpg/330px-R-105M_-_4thTankDivisionOpenDay17p2-36.jpg"
+              alt="Р-105М — радянська переносна радіостанція" loading="lazy">
+          </button>
+          <figcaption>Р-105М</figcaption>
+        </figure>
+      </td>
+      <td>10-РК, РБС, Р-123, Р-168 «Акведук».</td>
+      <td>РСБ-5, РСБ-70, РСИ-6, Р-800 «Лунь».</td>
+      <td>71-ТК-3, Р-680, Р-625, Р-801 «Октава».</td>
+      <td>РБС, Р-105М, Р-108М, Р-109М, Р-159, Р-392.</td>
+      <td>Р-142Н для пунктів управління, Р-111 для автомобільної техніки.</td>
+      <td>Горьковський радіозавод імені Леніна, Казанський радіозавод, Сарапульський радіозавод, заводи Воронежу й Ульяновська.</td>
+    </tr>
+    <tr>
+      <td>Франція</td>
+      <td class="military-radio-photo">
+        <figure>
+          <button type="button" class="military-radio-thumb"
+            data-full="https://upload.wikimedia.org/wikipedia/commons/5/55/SE-135.jpg"
+            data-caption="SE-135 — приклад французької польової радіотехніки. Система PR4G використовувалася для тактичного цифрового зв’язку сухопутних сил."
+            data-source="https://fr.wikipedia.org/wiki/Num%C3%A9risation_de_l%27espace_de_bataille"
+            aria-label="Відкрити фотографію французької польової радіостанції на весь екран">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/SE-135.jpg/330px-SE-135.jpg"
+              alt="SE-135 — французька польова радіостанція" loading="lazy">
+          </button>
+          <figcaption>SE-135 / PR4G</figcaption>
+        </figure>
+      </td>
+      <td>TR-1133, TR-5142, ER-50/ER-51, PR4G для бронетехніки.</td>
+      <td>TR-1223, EM-120, радіостанції серії TRC і ТHOMSON-CSF для літаків.</td>
+      <td>TR-193, TR-540, TR-2432, морські комплекси TRAP/ERMSC.</td>
+      <td>TR-PP-13, TR-PP-24, TRT PRC-5600, THALES PR4G.</td>
+      <td>TR-5141 і ER/UMR комплекси для вантажівок та штабних машин.</td>
+      <td>CSF/THOMSON-CSF, TRT (Thomson Téléphones), ECP і Radiola.</td>
+    </tr>
+    <tr>
+      <td>Італія</td>
+      <td class="military-radio-photo">
+        <figure>
+          <button type="button" class="military-radio-thumb"
+            data-full="https://upload.wikimedia.org/wikipedia/commons/b/bd/Recreational_Walkie_Talkies.jpg"
+            data-caption="Портативна радіотелефонна рація — загальний приклад класу ручних польових радіостанцій, до яких належали італійські комплекси RF і SELEX."
+            data-source="https://en.wikipedia.org/wiki/Walkie-talkie"
+            aria-label="Відкрити фотографію портативної рації на весь екран">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Recreational_Walkie_Talkies.jpg/330px-Recreational_Walkie_Talkies.jpg"
+              alt="Портативні рації — загальний приклад" loading="lazy">
+          </button>
+          <figcaption>Ручна рація</figcaption>
+        </figure>
+      </td>
+      <td>RF1/RF2, SN-24, RT-3 і пізніші радіостанції SELEX для бронетехніки.</td>
+      <td>Telefunken/Allocchio Bacchini авіаційні комплекси, SELEX RT-700.</td>
+      <td>RF1M і ММПР морські комплекси, SELEX/ELT радіо для ВМС.</td>
+      <td>RF1, RF2, RT-12, Magnadyne і SELEX PR4G-типу переносні рації.</td>
+      <td>Автомобільні RF/RIC комплекси для вантажівок, штабів і артилерії.</td>
+      <td>Allocchio Bacchini, Marelli, Geloso, SAFAR і SELEX/ELT.</td>
+    </tr>
+    <tr>
+      <td>Німеччина</td>
+      <td class="military-radio-photo">
+        <figure>
+          <button type="button" class="military-radio-thumb"
+            data-full="https://upload.wikimedia.org/wikipedia/commons/e/e4/SEM_25_in_Wehrtechnische_Studiensammlung_Koblenz.jpg"
+            data-caption="SEM 25 — німецький радіотелефонний комплекс Bundeswehr для автомобільного й польового зв’язку."
+            data-source="https://de.wikipedia.org/wiki/SEM_25"
+            aria-label="Відкрити фотографію SEM 25 на весь екран">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/SEM_25_in_Wehrtechnische_Studiensammlung_Koblenz.jpg/330px-SEM_25_in_Wehrtechnische_Studiensammlung_Koblenz.jpg"
+              alt="SEM 25 — німецька радіостанція" loading="lazy">
+          </button>
+          <figcaption>SEM 25</figcaption>
+        </figure>
+      </td>
+      <td>FuG 5, FuG 7, FuG 8, пізніші SEM-90/SEM-80 для бронетехніки.</td>
+      <td>FuG 16, FuG 25 «Erstling», FuG 120, пізніші FuG 7A.</td>
+      <td>FuG 6/7, FuG 8/16 для кораблів, морські комплекси FuG 10 і SLT.</td>
+      <td>Feldfunkgerät, Torn.Fu. d2, SEM 25, SEM 35, SEM 52.</td>
+      <td>FuG 8 і FuG 10 для штабних машин, тягачів і вантажівок.</td>
+      <td>Telefunken, Siemens &amp; Halske, Lorenz, AEG, SEL і пізніше Rheinmetall.</td>
+    </tr>
+    <tr>
+      <td>Японія</td>
+      <td class="military-radio-photo">
+        <figure>
+          <button type="button" class="military-radio-thumb"
+            data-full="https://upload.wikimedia.org/wikipedia/commons/b/bd/Recreational_Walkie_Talkies.jpg"
+            data-caption="Портативна польова рація — загальний приклад ручного радіозв’язку військового типу, характерного для ідеї JPRC/Type 94."
+            data-source="https://en.wikipedia.org/wiki/Walkie-talkie"
+            aria-label="Відкрити фотографію портативної рації на весь екран">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Recreational_Walkie_Talkies.jpg/330px-Recreational_Walkie_Talkies.jpg"
+              alt="Портативна рація — загальний приклад" loading="lazy">
+          </button>
+          <figcaption>Портативна рація</figcaption>
+        </figure>
+      </td>
+      <td>Type 94, Type 96 і пізніші радіостанції JRC для танків і БТР.</td>
+      <td>Type 96, Type 99 і авіаційні комплекси Fu.5 для імперської армії.</td>
+      <td>Type 94 «ВМС», Type 91, морські радіотелефонні комплекси JRC/NEC.</td>
+      <td>Type 92, Type 94, Type 99 і переносні рації JPRC.</td>
+      <td>Військові радіо для вантажівок, тягачів і передових спостерігачів; комплекси JRC.</td>
+      <td>NEC, Hitachi, Matsushita/Panasonic, Fujitsu і Nippon Electric.</td>
+    </tr>
+    <tr>
+      <td>Швеція</td>
+      <td class="military-radio-photo">
+        <figure>
+          <button type="button" class="military-radio-thumb"
+            data-full="https://upload.wikimedia.org/wikipedia/commons/4/44/Radio_180_ART.100009_%281%29.jpg"
+            data-caption="Radio 180 — шведська військова радіостанція з музею Армійського музею Швеції."
+            data-source="https://commons.wikimedia.org/wiki/File:Radio_180_ART.100009_(1).jpg"
+            aria-label="Відкрити фотографію шведської радіостанції на весь екран">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Radio_180_ART.100009_%281%29.jpg/330px-Radio_180_ART.100009_%281%29.jpg"
+              alt="Radio 180 — шведська військова радіостанція" loading="lazy">
+          </button>
+          <figcaption>Radio 180</figcaption>
+        </figure>
+      </td>
+      <td>Ra 100, Ra 110, Ra 130 і Ra 422 для танків і САУ.</td>
+      <td>Ra 400, Ra 412 і авіаційні комплекси RT-46/RA 9.</td>
+      <td>Ra 430, Ra 145 і морські радіотелефонні комплекси ERA/SRA.</td>
+      <td>Ra 202, Ra 205, Ra 300, Ра 310 і Ra 421 для піхоти.</td>
+      <td>Ra 145/RA 202 комплекси для автомобілів, бронеавтомобілів і штабів.</td>
+      <td>LM Ericsson, Svenska Radioaktiebolaget (SRA), Telefunken lic. і AB Philips.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+Коротко: танкові рації зазвичай поєднувались із внутрішнім переговорним пристроєм екіпажу;
+авіаційні мали радіотелефонний зв’язок із наземними станціями й іншим повітряним транспортом;
+морські забезпечували дальній і внутрішньофлотський зв’язок. Піхотні рації спочатку були важкими,
+а з 1970–1990-х стали компактними портативними трансиверами.
+</p>
+
  ----------
   нові матеріали - кінець 
  ----------
@@ -2070,9 +2389,90 @@ IoT (Internet of Things), або Інтернет речей, — це конц�
     <h3>© 2025-2026 | Всі права захищені | <a href="mailto:mykola.telychko@outlook.com">mykola.telychko@outlook.com</a></h3>
 </footer>
 
+<dialog class="military-radio-modal" id="militaryRadioModal">
+  <div class="military-radio-modal-content">
+    <div class="military-radio-modal-header">
+      <button type="button" class="military-radio-modal-close" aria-label="Закрити фотографію">×</button>
+    </div>
+    <div class="military-radio-modal-image-wrap">
+      <img class="military-radio-modal-image" id="militaryRadioModalImage" src="" alt="">
+    </div>
+    <div class="military-radio-modal-footer">
+      <p id="militaryRadioModalCaption"></p>
+      <a id="militaryRadioModalSource" href="#" target="_blank" rel="noopener noreferrer">Перейти до джерела</a>
+    </div>
+  </div>
+</dialog>
+
 <script>
     document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
         document.getElementById('mainNav').classList.toggle('active');
+    });
+
+    const militaryRadioModal = document.getElementById('militaryRadioModal');
+    const militaryRadioModalImage = document.getElementById('militaryRadioModalImage');
+    const militaryRadioModalCaption = document.getElementById('militaryRadioModalCaption');
+    const militaryRadioModalSource = document.getElementById('militaryRadioModalSource');
+    const militaryRadioModalClose = militaryRadioModal.querySelector('.military-radio-modal-close');
+
+    const militaryRadioCategoryLabels = [
+      'Танки та бронетехніка',
+      'Авіація',
+      'Морські сили',
+      'Піхота і портативні рації',
+      'Інший військовий транспорт',
+      'Основні виробники та заводи'
+    ];
+
+    document.querySelectorAll('.military-radio-table tbody tr').forEach((row) => {
+      const countryName = row.children[0]?.textContent.trim();
+      const sourceButton = row.querySelector('.military-radio-thumb');
+      if (!sourceButton) return;
+
+      const sourceImage = sourceButton.querySelector('img');
+      row.querySelectorAll(':scope > td').forEach((cell, cellIndex) => {
+        if (cellIndex < 2 || cellIndex > 7) return;
+
+        const categoryLabel = militaryRadioCategoryLabels[cellIndex - 2];
+        const previewButton = document.createElement('button');
+        const previewImage = document.createElement('img');
+
+        previewButton.type = 'button';
+        previewButton.className = 'military-radio-cell-photo military-radio-thumb';
+        previewButton.dataset.full = sourceButton.dataset.full;
+        previewButton.dataset.caption =
+          `${countryName}: ${categoryLabel}. ${sourceButton.dataset.caption}`;
+        previewButton.dataset.source = sourceButton.dataset.source;
+        previewButton.setAttribute(
+          'aria-label',
+          `Відкрити фотографію: ${countryName}, ${categoryLabel}`
+        );
+
+        previewImage.src = sourceImage.src;
+        previewImage.alt = `${countryName}: ${categoryLabel}`;
+        previewImage.loading = 'lazy';
+        previewButton.append(previewImage);
+        cell.append(previewButton);
+      });
+    });
+
+    document.querySelectorAll('.military-radio-thumb').forEach((button) => {
+      button.addEventListener('click', () => {
+        const thumbnailImage = button.querySelector('img');
+        militaryRadioModalImage.src = button.dataset.full;
+        militaryRadioModalImage.alt = thumbnailImage.alt;
+        militaryRadioModalCaption.textContent = button.dataset.caption;
+        militaryRadioModalSource.href = button.dataset.source;
+        militaryRadioModal.showModal();
+      });
+    });
+
+    militaryRadioModalClose.addEventListener('click', () => militaryRadioModal.close());
+    militaryRadioModal.addEventListener('click', (event) => {
+      if (event.target === militaryRadioModal) militaryRadioModal.close();
+    });
+    militaryRadioModal.addEventListener('cancel', () => {
+      militaryRadioModalImage.src = '';
     });
 </script>
 </body>
