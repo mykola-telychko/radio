@@ -1,46 +1,114 @@
-Основи електроніки (ру)
+ЕЛЕКТРОНІКА ТА СХЕМОТЕХНІКА
+============================
+
+НАВЧАННЯ ТА КУРСИ
+-----------------
+
+[Початковий рівень] Основи електроніки (російською)
 https://www.youtube.com/playlist?list=PLxGo9dxQkqWCowM-197Fa9p6_t1ITv9u5
 
-Фізика радіохвиль. 
+[Середній рівень] Фізика радіохвиль
 https://www.youtube.com/playlist?list=PLxGo9dxQkqWCwck-yf7WfsKNcgbSW8dI6
 
-Дослідження електроніки 
+[Початковий–середній рівень] Дослідження електроніки
 https://www.youtube.com/playlist?list=PLxGo9dxQkqWAUZ7hBfhfIup7SSgRY7E_4
 
-саморобний прилад для вимірювання збоїв в електронних схемах
-https://www.youtube.com/watch?v=PGhs44gPd48
-
-Details
-https://x.com/Afghan_Engineer/status/1944818738051580368?t=0I64o10KquWDgOXtBg676Q&s=19
-
-основи аналогової схемотехніки 
+[Початковий рівень] Основи аналогової схемотехніки
 https://youtube.com/playlist?list=PL4WQQHlheqfxlBAVy_BCNDcU_HoHczyjk&si=Km5ZzWJOZlZddDA4
 
-drones and rocket 
-https://youtu.be/nLI-z9QWP6o?si=U8HUez76n0vIibvj
-
-saab aviation 
-https://youtu.be/UxF2zR1ERKw?si=srZWLV5qDrAjreoP
-
-Основи елктроніки укр-лекції
+[Початковий рівень] Основи електроніки — українські лекції
 https://www.youtube.com/playlist?list=PLa1hZtD9sL41ZRjF3iIAgM3JHrstq10RA
 
-Електронмаш - Київ 
+
+ПРАКТИЧНІ ПРОЄКТИ ТА ПРИЛАДИ
+----------------------------
+
+[Практика] Саморобний прилад для вимірювання збоїв в електронних схемах
+https://www.youtube.com/watch?v=PGhs44gPd48
+
+[Практика] Дрони та ракети
+https://youtu.be/nLI-z9QWP6o
+
+[Практика] Авіаційна тематика: SAAB
+https://youtu.be/UxF2zR1ERKw
+
+[Практика] Електронмаш — Київ
 https://www.youtube.com/watch?v=-fNB8TmnV0M
 
-https://x.com/MakeAugusta/status/1977406920290959421?t=s2k5AzrUE-kryKStcVtA1Q&s=35
+[Практика] Стабілізатор і суматор напруги
+https://www.youtube.com/watch?v=QT8VjoGDrKw
 
-стабілізатор і сумматор
-https://www.youtube.com/watch?v=QT8VjoGDrKw&ab_channel=%D0%92%D0%BE%D0%BB%D1%8C%D1%82%D0%9C%D0%B0%D1%80%D0%BA%D0%B5%D1%82.%D0%9C%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%D1%81%D1%82%D0%B0%D0%B1%D1%96%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B5%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%B6%D0%B8%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8F
+[Практика] Приклад публікації інженера про саморобні прилади
+https://x.com/Afghan_Engineer/status/1944818738051580368
 
---
+[Практика] Публікація про електронний проєкт
+https://x.com/MakeAugusta/status/1977406920290959421
 
-ONLINE TOOLS
+
+ОНЛАЙН ІНСТРУМЕНТИ
+------------------
+
+[Схеми] withdiode — побудова та моделювання схем в браузері
 https://www.withdiode.com/
 
-DESKTOP TOOLS
-https://www.kicad.org/
-
-ai generate 
+[Генерація схем] Blueprint AI
 https://blueprint.am/
 
+
+DESKTOP ІНСТРУМЕНТИ
+-------------------
+
+[Проєктування PCB і схем] KiCad
+https://www.kicad.org/
+
+
+ЗБІРКИ НА GITHUB
+----------------
+
+[Збірка: різні рівні] kitspace/awesome-electronics — ресурси, компоненти, PCB, CAD і інструменти для електроніки
+https://github.com/kitspace/awesome-electronics
+
+[Збірка: початок–середній рівень] tardate/LittleArduinoProjects — невеликі практичні проєкти з Arduino та електроніки
+https://github.com/tardate/LittleArduinoProjects
+
+[Збірка: початок–середній рівень] mattiasjahnke/arduino-projects — приклади Arduino-проєктів
+https://github.com/mattiasjahnke/arduino-projects
+
+[Збірка: початок–середній рівень] Lembed/Awesome-arduino — список інструментів, бібліотек і hardware-проєктів Arduino
+https://github.com/Lembed/Awesome-arduino
+
+[Збірка: початок–середній рівень] m8/awesome-arduino — інструменти та проєкти для Arduino
+https://github.com/m8/awesome-arduino
+
+[Збірка: початок–середній рівень] agucova/awesome-esp — ESP8266/ESP32, Arduino, MicroPython та IoT-проєкти
+https://github.com/agucova/awesome-esp
+
+[Збірка: початок–середній рівень] projetsdiy/ESP8266-Webserver-Tutorials — приклади вебсерверів на ESP8266
+https://github.com/projetsdiy/ESP8266-Webserver-Tutorials
+
+[Збірка: середній рівень] lasselukkari/aWOT — HTTP/REST вебсерверні бібліотеки для Arduino, ESP8266 та ESP32
+https://github.com/lasselukkari/aWOT
+
+[Збірка: середній рівень] WebThingsIO/webthing-arduino — сервісна логика і вебінтерфейси для Arduino сумісних пристроїв
+https://github.com/WebThingsIO/webthing-arduino
+
+[Збірка: радіозв’язок] mikimer/LoRa — швидкий старт LoRa-передавача і приймача на Arduino
+https://github.com/mikimer/LoRa
+
+[Збірка: радіозв’язок] bertrik/loratest — тест передачі через RFM95W, LoRa і RadioHead
+https://github.com/bertrik/loratest
+
+[Збірка: радіозв’язок] shvyac/awesome-hamradio — радіоаматорство, SDR, цифрові режими, антени і супутниковий зв’язок
+https://github.com/shvyac/awesome-hamradio
+
+[Збірка: радіозв’язок і RF] Quetzal-coalt/Awesome-RF — інструменти, проєкти та ресурси для RF і SDR
+https://github.com/Quetzal-coalt/Awesome-RF
+
+[Збірка: вбудовані системи] embedded-boston/awesome-embedded-systems — embedded-бібліотеки, RTOS, модулі та довідники
+https://github.com/embedded-boston/awesome-embedded-systems
+
+[Збірка: вбудовані системи] iDoka/awesome-embedded-software — ПЗ для мікроконтролерів з обмеженою пам’яттю і живленням
+https://github.com/iDoka/awesome-embedded-software
+
+[Збірка: середній рівень] cguweb-com/Arduino-Projects — набори прикладів Arduino-проєктів
+https://github.com/cguweb-com/Arduino-Projects
