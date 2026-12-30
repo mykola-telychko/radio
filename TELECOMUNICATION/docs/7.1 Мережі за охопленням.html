@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7.1 Мережі за охопленням</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d2329;--mut:#66707a;--line:#d9d5cc;--a:#0b6e75;--b:#b4541c}@media(prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e6e3dc;--mut:#98a2ab;--line:#2e353c;--a:#4fc3cb;--b:#f0a368}}body{margin:0 auto;max-width:820px;padding:24px 16px 64px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}h2{margin-top:32px;border-bottom:1px solid var(--line)}a{color:var(--a)}svg{width:100%;height:auto;display:block;font:13px system-ui,sans-serif;fill:var(--fg)}figure{margin:18px 0}figcaption{color:var(--mut);font-size:.9rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left}</style></head><body>
+<p><a href="Зміст телекомунікацій.html">← Зміст</a></p>
+<h1>7.1 Мережі за охопленням: NFC, PAN, LAN, MAN, WAN</h1>
+<figure><div id="sc"></div><figcaption>Орієнтовні відстані, логарифмічна шкала. Межі між класами умовні.</figcaption></figure>
+<table><tr><th>Клас</th><th>Масштаб</th><th>Приклади технологій</th><th>Хто володіє</th></tr><tr><td>NFC</td><td>сантиметри</td><td>ISO/IEC 14443, NFC Forum</td><td>власник пристрою</td></tr><tr><td>PAN</td><td>≈ 10 м</td><td>Bluetooth, 802.15.4, USB</td><td>одна людина</td></tr><tr><td>LAN</td><td>будинок, кампус</td><td>Ethernet (802.3), Wi-Fi (802.11)</td><td>організація або сім'я</td></tr><tr><td>MAN</td><td>місто</td><td>Metro Ethernet, оптичні кільця</td><td>оператор, місто</td></tr><tr><td>WAN</td><td>країна, світ</td><td>IP/MPLS, OTN, підводні кабелі</td><td>оператори</td></tr></table>
+<p>Інтернет — мережа мереж: безліч LAN, поєднаних через мережі операторів. <b>VLAN</b> ділить одну фізичну LAN на кілька логічних, а <b>VPN</b> будує захищений канал поверх чужої мережі.</p>
+<h2>Джерела</h2><ul>
+<li>США: <a href="https://en.wikipedia.com/wiki/IEEE_802">Вікіпедія, сімейство стандартів IEEE 802</a></li>
+<li>Німеччина: <a href="https://ionos.com/digitalguide/server/know-how/the-different-network-types">IONOS, Network types at a glance</a></li>
+</ul>
+<p><small>Французьких, японських і британських матеріалів саме на цю тему я не підібрав.</small></p>
+<script>
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}">${b}</svg>`,$=(i,h)=>document.getElementById(i).innerHTML=h;
+const t=(x,y,v,an='middle')=>`<text x="${x}" y="${y}" text-anchor="${an}">${v}</text>`;
+const X=m=>60+(Math.log10(m)+2)/9*680;let b='';
+[['NFC',.01,.1],['PAN',.5,20],['LAN',10,1000],['MAN',2000,50000],['WAN',50000,1e7]].forEach(([n,a,z],i)=>{const y=8+i*26;b+=t(50,y+15,n,'end')+`<rect x="${X(a)}" y="${y}" width="${X(z)-X(a)}" height="20" rx="4" fill="var(--a)" fill-opacity="${.35+i*.14}"/>`});
+[['1 см',.01],['1 м',1],['100 м',100],['10 км',1e4],['1000 км',1e6]].forEach(([l,m])=>b+=t(X(m),155,l));$('sc',S(760,165,b));
+</script></body></html>

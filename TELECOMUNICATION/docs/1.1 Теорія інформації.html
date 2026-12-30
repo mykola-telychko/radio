@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1.1 Теорія інформації</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d2329;--mut:#66707a;--line:#d9d5cc;--a:#0b6e75;--b:#b4541c}@media(prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e6e3dc;--mut:#98a2ab;--line:#2e353c;--a:#4fc3cb;--b:#f0a368}}body{margin:0 auto;max-width:820px;padding:24px 16px 64px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}h2{margin-top:32px;border-bottom:1px solid var(--line)}a{color:var(--a)}svg{width:100%;height:auto;display:block;font:13px system-ui,sans-serif;fill:var(--fg)}figure{margin:18px 0}figcaption{color:var(--mut);font-size:.9rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left}.f{font-family:Georgia,serif;font-size:1.15rem;text-align:center;margin:12px 0}</style></head><body>
+<p><a href="Зміст телекомунікацій.html">← Зміст</a></p>
+<h1>1.1 Теорія інформації</h1>
+<p>Теорія інформації відповідає на два питання: наскільки можна стиснути повідомлення і з якою швидкістю його можна передати каналом із шумом майже без помилок. Її заснував Клод Шеннон у 1948 році.</p>
+<h2>Модель системи зв'язку</h2>
+<figure><div id="chain"></div><figcaption>Схема за Шенноном: джерело → передавач → канал із шумом → приймач → одержувач.</figcaption></figure>
+<h2>Кількість інформації та ентропія</h2>
+<p>Що менш імовірна подія, то більше інформації вона несе: I = −log₂ p (у бітах). Ентропія — це середня кількість інформації на один символ джерела:</p>
+<div class="f">H = − Σ pᵢ log₂ pᵢ</div>
+<figure><div id="h"></div><figcaption>Ентропія двійкового джерела. Максимум 1 біт при p = 0,5; при p = 0 або 1 невизначеності немає.</figcaption></figure>
+<h2>Кодування джерела (стиснення)</h2>
+<p>Середню довжину коду без втрат не можна зробити меншою за ентропію. Приклад коду Гаффмана:</p>
+<table><tr><th>Символ</th><th>Імовірність</th><th>Код</th></tr><tr><td>A</td><td>0,5</td><td>0</td></tr><tr><td>B</td><td>0,25</td><td>10</td></tr><tr><td>C</td><td>0,125</td><td>110</td></tr><tr><td>D</td><td>0,125</td><td>111</td></tr></table>
+<p>Середня довжина: 0,5·1 + 0,25·2 + 0,125·3 + 0,125·3 = 1,75 біта, тобто дорівнює H. Рівномірний код потребував би 2 біти.</p>
+<ul><li><b>Без втрат:</b> Гаффман, арифметичне кодування, LZ (ZIP, PNG).</li><li><b>З втратами:</b> відкидається те, чого людина майже не помічає (JPEG, MP3, H.264).</li></ul>
+<h2>Межі швидкості</h2>
+<p><b>Найквіст</b> (канал без шуму, смуга B, M рівнів сигналу):</p><div class="f">R = 2B log₂ M</div>
+<p><b>Шеннон — Гартлі</b> (канал з білим гаусовим шумом):</p><div class="f">C = B log₂(1 + S/N)</div>
+<p>Приклад: B = 3 кГц, SNR = 30 дБ (S/N = 1000) дає C ≈ 29,9 кбіт/с. S/N у формулі береться в разах, а не в децибелах.</p>
+<figure><div id="c"></div><figcaption>Спектральна ефективність C/B залежно від SNR. Вище кривої надійна передача неможлива.</figcaption></figure>
+<p>Коли смуга необмежено зростає, потрібна енергія на біт прямує до межі E<sub>b</sub>/N₀ = ln 2, тобто −1,59 дБ.</p>
+<h2 id="how">Як будується код Гаффмана</h2>
+<figure id="howfig"><svg viewBox="0 0 760 295"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="context-stroke" style="fill:var(--b)"/></marker></defs><path d="M330 40L160 78" fill="none" stroke="var(--mut)" stroke-width="2"/><text x="231" y="59" text-anchor="middle">0</text><path d="M330 40L470 78" fill="none" stroke="var(--mut)" stroke-width="2"/><text x="414" y="59" text-anchor="middle">1</text><path d="M470 110L330 148" fill="none" stroke="var(--mut)" stroke-width="2"/><text x="386" y="129" text-anchor="middle">0</text><path d="M470 110L590 148" fill="none" stroke="var(--mut)" stroke-width="2"/><text x="544" y="129" text-anchor="middle">1</text><path d="M590 180L510 218" fill="none" stroke="var(--mut)" stroke-width="2"/><text x="536" y="199" text-anchor="middle">0</text><path d="M590 180L690 218" fill="none" stroke="var(--mut)" stroke-width="2"/><text x="654" y="199" text-anchor="middle">1</text><rect x="282" y="8" width="96" height="32" rx="8" fill="var(--bg)" stroke="var(--a)" stroke-width="2"/><text x="330" y="29" text-anchor="middle">1,00</text><rect x="112" y="78" width="96" height="32" rx="8" fill="var(--bg)" stroke="var(--a)" stroke-width="2"/><text x="160" y="99" text-anchor="middle">A: 0,50</text><rect x="422" y="78" width="96" height="32" rx="8" fill="var(--bg)" stroke="var(--a)" stroke-width="2"/><text x="470" y="99" text-anchor="middle">0,50</text><rect x="282" y="148" width="96" height="32" rx="8" fill="var(--bg)" stroke="var(--a)" stroke-width="2"/><text x="330" y="169" text-anchor="middle">B: 0,25</text><rect x="542" y="148" width="96" height="32" rx="8" fill="var(--bg)" stroke="var(--a)" stroke-width="2"/><text x="590" y="169" text-anchor="middle">0,25</text><rect x="462" y="218" width="96" height="32" rx="8" fill="var(--bg)" stroke="var(--a)" stroke-width="2"/><text x="510" y="239" text-anchor="middle">C: 0,125</text><rect x="642" y="218" width="96" height="32" rx="8" fill="var(--bg)" stroke="var(--a)" stroke-width="2"/><text x="690" y="239" text-anchor="middle">D: 0,125</text><text x="380" y="282" text-anchor="middle">Коди: A = 0, B = 10, C = 110, D = 111 · середня довжина 1,75 біта замість 2</text></svg><figcaption>Щоразу об'єднують два найменш імовірні символи. Часті символи отримують короткі коди.</figcaption></figure>
+<h2>Джерела</h2>
+<ul>
+<li>США: <a href="https://people.csail.mit.edu/dmoshkov/courses/codes/shannon1948.pdf">C. Shannon, A Mathematical Theory of Communication (1948)</a></li>
+<li>Велика Британія: <a href="https://www.cambridge.org/9780521642989">D. MacKay, Information Theory, Inference and Learning Algorithms</a></li>
+<li>Німеччина: <a href="https://en.lntwww.de/Information_Theory">LNTwww (TU München), Information Theory</a>; <a href="https://sun.ti.rwth-aachen.de/teaching/laboratory/stochastic/files/TI.pdf">R. Mathar, Theoretische Informationstechnik (RWTH Aachen)</a></li>
+<li>Японія: <a href="https://www-int.ist.osaka-u.ac.jp/user/watanabe/情報理論・符号理論の基礎ー講師用.pdf">渡辺尚, 情報理論・符号理論の基礎 (Osaka University)</a></li>
+<li>Франція: <a href="https://www.ceremade.dauphine.fr/~chupin/TraitementDuSignal/main.pdf">M. Chupin, Introduction au traitement du signal (Paris Dauphine)</a></li>
+</ul>
+<script>
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}">${b}</svg>`;
+function chain(id,l){let b='';const w=760/l.length;l.forEach((t,i)=>{const x=i*w;b+=`<rect x="${x+4}" y="10" width="${w-28}" height="46" rx="6" fill="none" stroke="var(--a)" stroke-width="1.5"/><text x="${x+w/2-10}" y="38" text-anchor="middle">${t}</text>`;if(i<l.length-1)b+=`<path d="M${x+w-24} 33h24m-7-5l7 5-7 5" fill="none" stroke="var(--fg)"/>`});document.getElementById(id).innerHTML=S(760,66,b)}
+function plot(id,f,x0,x1,y1,xl,yl){const X=x=>50+(x-x0)/(x1-x0)*690,Y=y=>220-y/y1*200;let d='',b='<path d="M50 10V220H745" fill="none" stroke="var(--mut)"/>';for(let i=0;i<=300;i++){const x=x0+(x1-x0)*i/300;d+=(i?'L':'M')+X(x)+' '+Y(f(x))}for(let i=0;i<=5;i++){const x=x0+(x1-x0)*i/5,y=y1*i/5;b+=`<text x="${X(x)}" y="237" text-anchor="middle">${+x.toFixed(1)}</text><text x="44" y="${Y(y)+4}" text-anchor="end">${+y.toFixed(1)}</text>`}b+=`<path d="${d}" fill="none" stroke="var(--a)" stroke-width="2.5"/><text x="745" y="254" text-anchor="end">${xl}</text><text x="56" y="16">${yl}</text>`;document.getElementById(id).innerHTML=S(760,260,b)}
+chain('chain',['Джерело','Передавач','Канал + шум','Приймач','Одержувач']);
+plot('h',p=>p<=0||p>=1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p),0,1,1,'p','H, біт');
+plot('c',s=>Math.log2(1+10**(s/10)),-10,30,10,'SNR, дБ','C/B, біт/с/Гц');
+</script></body></html>

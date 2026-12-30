@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6.1 Радіомовлення: AM, FM, DAB+, DRM</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d2329;--mut:#66707a;--line:#d9d5cc;--a:#0b6e75;--b:#b4541c}@media(prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e6e3dc;--mut:#98a2ab;--line:#2e353c;--a:#4fc3cb;--b:#f0a368}}body{margin:0 auto;max-width:820px;padding:24px 16px 64px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}h2{margin-top:32px;border-bottom:1px solid var(--line)}a{color:var(--a)}svg{width:100%;height:auto;display:block;font:13px system-ui,sans-serif;fill:var(--fg)}figure{margin:18px 0}figcaption{color:var(--mut);font-size:.9rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left}</style></head><body>
+<p><a href="Зміст телекомунікацій.html">← Зміст</a></p>
+<h1>6.1 Радіомовлення</h1>
+<table><tr><th>Система</th><th>Діапазон</th><th>Смуга станції</th><th>Особливість</th></tr><tr><td>AM</td><td>ДХ, СХ, КХ</td><td>≈ 9–10 кГц</td><td>далеко, але чутлива до завад</td></tr><tr><td>FM</td><td>87,5–108 МГц (у Японії інший)</td><td>≈ 200 кГц</td><td>добрий звук, пряма видимість, RDS</td></tr><tr><td>DAB+</td><td>174–240 МГц</td><td>мультиплекс ≈ 1,5 МГц</td><td>цифровий, багато програм на одній частоті</td></tr><tr><td>DRM</td><td>ДХ, СХ, КХ та УКХ</td><td>від 9–10 кГц; DRM+ ≈ 96 кГц</td><td>цифрова заміна AM і доповнення FM</td></tr></table>
+<h2>AM і FM</h2>
+<figure><div id="mod"></div><figcaption>AM змінює амплітуду носійної, FM — її частоту.</figcaption></figure>
+<h2>Мультиплекс DAB+</h2>
+<figure><div id="mux"></div><figcaption>Кілька програм і дані ділять один OFDM-сигнал. Передавачі можуть працювати в одночастотній мережі (SFN).</figcaption></figure>
+<h2>Перехід на цифрове радіо</h2>
+<ul><li>Норвегія вимкнула національні FM-мережі у 2017 р.</li><li>Німеччина: DAB+ розширюється, окремі FM-передавачі вже вимикають.</li></ul>
+<h2 id="how">Передавальний тракт DAB+</h2>
+<figure id="howfig"><svg viewBox="0 0 760 74"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="context-stroke" style="fill:var(--b)"/></marker></defs><rect x="4" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="70.4" y="33" text-anchor="middle">студії:</text><text x="70.4" y="51" text-anchor="middle">кілька програм</text><path d="M136.8 37H157.8" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="158.8" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="225.2" y="33" text-anchor="middle">стиснення</text><text x="225.2" y="51" text-anchor="middle">HE-AAC v2</text><path d="M291.6 37H312.6" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="313.6" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="380" y="33" text-anchor="middle">мультиплексор</text><text x="380" y="51" text-anchor="middle">ансамблю</text><path d="M446.4 37H467.4" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="468.4" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="534.8" y="33" text-anchor="middle">захист і</text><text x="534.8" y="51" text-anchor="middle">перемежування</text><path d="M601.2 37H622.2" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="623.2" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="689.6" y="33" text-anchor="middle">OFDM →</text><text x="689.6" y="51" text-anchor="middle">передавачі SFN</text></svg><figcaption>Приймач налаштовується на блок і вибирає потрібну програму з мультиплексу.</figcaption></figure>
+<h2>Джерела</h2><ul>
+<li>Німеччина та міжнародні: <a href="https://www.worlddab.org/news/18161/dab+-in-the-first-half-of-the-year:-digital-listening-is-on-the-rise">WorldDAB, DAB+ у першому півріччі 2026</a>; <a href="https://www.worlddab.org/newsroom/18221/dab+-in-europe:-an-overview">WorldDAB, DAB+ у Європі</a></li>
+<li>США: <a href="https://www.radioworld.com/global/a-quick-tour-of-dab-across-europe">Radio World, огляд DAB у Європі</a></li>
+<li>Міжнародні: <a href="https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BS.2295-5-2025-PDF-E.pdf">ITU-R BS.2295, цифрові системи мовлення</a></li>
+</ul>
+<p><small>Французьких, японських і британських матеріалів саме на цю тему я не підібрав.</small></p>
+<script>
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}">${b}</svg>`,$=(i,h)=>document.getElementById(i).innerHTML=h;
+const t=(x,y,v,an='middle')=>`<text x="${x}" y="${y}" text-anchor="${an}">${v}</text>`,p=(d,s='fg')=>`<path d="${d}" fill="none" stroke="var(--${s})" stroke-width="1.5"/>`;
+let am='M60 50',fm='M60 150',ph=0;for(let i=0;i<=680;i++){const m=Math.sin(i/680*4*Math.PI);am+=`L${60+i} ${50-(22+15*m)*Math.sin(i/4)}`;ph+=.25+.17*m;fm+=`L${60+i} ${150-30*Math.sin(ph)}`}
+$('mod',S(760,190,p(am,'a')+p(fm,'b')+t(25,55,'AM')+t(25,155,'FM')));
+let x=40,b='';[['програма 1',120],['програма 2',120],['програма 3',90],['програма 4',90],['програма 5',80],['дані',60]].forEach(([n,w],i)=>{b+=`<rect x="${x}" y="15" width="${w}" height="50" fill="var(--a)" fill-opacity="${.15+i*.08}" stroke="var(--a)"/>`+t(x+w/2,45,n);x+=w});
+$('mux',S(760,95,b+t(320,86,'один частотний блок ≈ 1,5 МГц')));
+</script></body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1.5 Множинний доступ і мультиплексування</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d2329;--mut:#66707a;--line:#d9d5cc;--a:#0b6e75;--b:#b4541c}@media(prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e6e3dc;--mut:#98a2ab;--line:#2e353c;--a:#4fc3cb;--b:#f0a368}}body{margin:0 auto;max-width:820px;padding:24px 16px 64px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}h2{margin-top:32px;border-bottom:1px solid var(--line)}a{color:var(--a)}svg{width:100%;height:auto;display:block;font:13px system-ui,sans-serif;fill:var(--fg)}figure{margin:18px 0}figcaption{color:var(--mut);font-size:.9rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left}</style></head><body>
+<p><a href="Зміст телекомунікацій.html">← Зміст</a></p>
+<h1>1.5 Множинний доступ і мультиплексування</h1>
+<p><b>Мультиплексування</b> об'єднує кілька потоків в одній лінії. <b>Множинний доступ</b> ділить спільне середовище між кількома незалежними користувачами.</p>
+<h2>Поділ ресурсу</h2>
+<figure><div id="grid"></div><figcaption>Цифри та кольори — користувачі 1–4. Вісь x — час, вісь y — частота. У CDMA всі займають увесь час і смугу одночасно, а розрізняються кодами.</figcaption></figure>
+<table><tr><th>Метод</th><th>Що ділиться</th><th>Приклад</th></tr><tr><td>FDM / FDMA</td><td>частота</td><td>радіомовлення, 1G</td></tr><tr><td>TDM / TDMA</td><td>час</td><td>GSM (разом із FDMA)</td></tr><tr><td>CDM / CDMA</td><td>код</td><td>3G, GPS</td></tr><tr><td>OFDMA</td><td>піднесучі та час</td><td>4G, 5G, Wi-Fi 6</td></tr><tr><td>SDMA / MIMO</td><td>простір</td><td>секторні та фазовані антени</td></tr><tr><td>WDM</td><td>довжина хвилі</td><td>оптичне волокно</td></tr></table>
+<h2>CDMA на прикладі</h2>
+<p>Коди A = (+1, −1, +1, −1) і B = (+1, +1, −1, −1) ортогональні. A передає біт +1, B передає −1. У каналі коди додаються:</p>
+<table><tr><th>A·(+1)</th><td>+1</td><td>−1</td><td>+1</td><td>−1</td></tr><tr><th>B·(−1)</th><td>−1</td><td>−1</td><td>+1</td><td>+1</td></tr><tr><th>Сума</th><td>0</td><td>−2</td><td>+2</td><td>0</td></tr></table>
+<p>Приймач множить суму на потрібний код і ділить на 4: для A виходить (0 + 2 + 2 + 0)/4 = <b>+1</b>, для B (0 − 2 − 2 + 0)/4 = <b>−1</b>.</p>
+<h2>Випадковий доступ</h2>
+<ul><li><b>ALOHA:</b> передавай, коли є що; у разі колізії повтори пізніше.</li><li><b>CSMA/CD:</b> слухай перед передачею і припиняй під час колізії (напівдуплексний Ethernet).</li><li><b>CSMA/CA:</b> уникай колізій випадковою затримкою й підтвердженнями (Wi-Fi).</li></ul>
+<figure><div id="al"></div><figcaption>Пропускна здатність S від навантаження G: чиста ALOHA (S = Ge⁻²ᴳ, максимум 18,4 %) і слотова (S = Ge⁻ᴳ, максимум 36,8 %, пунктир).</figcaption></figure>
+<h2>Дуплекс</h2>
+<p><b>FDD</b> — передача і прийом на різних частотах; <b>TDD</b> — по черзі на одній.</p>
+<h2 id="how">CSMA/CA з RTS/CTS</h2>
+<figure id="howfig"><svg viewBox="0 0 760 298"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="context-stroke" style="fill:var(--b)"/></marker></defs><rect x="41.6667" y="4" width="170" height="34" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="126.667" y="26" text-anchor="middle">станція A</text><path d="M126.667 38V298" stroke="var(--line)" stroke-width="2"/><rect x="295" y="4" width="170" height="34" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="380" y="26" text-anchor="middle">точка доступу</text><path d="M380 38V298" stroke="var(--line)" stroke-width="2"/><rect x="548.333" y="4" width="170" height="34" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="633.333" y="26" text-anchor="middle">станція B</text><path d="M633.333 38V298" stroke="var(--line)" stroke-width="2"/><path d="M126.667 72H378" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><text x="253.333" y="65" text-anchor="middle">RTS: прошу ефір</text><path d="M380 110H128.667" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><text x="253.333" y="103" text-anchor="middle">CTS: дозволено</text><path d="M380 148H631.333" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><text x="506.667" y="141" text-anchor="middle">CTS чує і B</text><rect x="584.833" y="166" width="97" height="28" rx="6" fill="var(--bg)" stroke="var(--a)"/><text x="633.333" y="185" text-anchor="middle">чекає (NAV)</text><path d="M126.667 224H378" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><text x="253.333" y="217" text-anchor="middle">дані</text><path d="M380 262H128.667" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><text x="253.333" y="255" text-anchor="middle">ACK</text></svg><figcaption>B може не чути A («прихований вузол»), але чує CTS і мовчить. RTS/CTS вмикають не завжди.</figcaption></figure>
+<h2>Джерела</h2>
+<ul>
+<li>Німеччина: <a href="https://en.lntwww.de/downloads/5_Modulationsverfahren/Theorie/Mod_Kap5_gesamt.pdf">LNTwww (TU München), Vielfachzugriffsverfahren</a></li>
+<li>Франція: <a href="https://marceaucoupechoux.wp.imt.fr/files/2018/02/accesmultiplesansconflit.pdf">M. Coupechoux, Accès multiple sans conflit (Télécom Paris / ENST)</a></li>
+<li>Японія: <a href="https://nagoya.repo.nii.ac.jp/record/13254/files/lecnote09.pdf">Nagoya University, 多元接続</a></li>
+<li>Велика Британія: <a href="https://www.southampton.ac.uk/~sqc/EZ412-612/RCL-1.pdf">S. Chen, Radio Communications Networks and Systems (Southampton)</a></li>
+<li>США: <a href="https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-450-principles-of-digital-communication-i-fall-2009/lecture-notes">MIT OpenCourseWare 6.450 (лекція про CDMA)</a></li>
+</ul>
+<script>
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}">${b}</svg>`,$=(i,h)=>document.getElementById(i).innerHTML=h;
+const col=['var(--a)','var(--b)','#7a68b8','#5b8c3a'];
+const cell=(x,y,w,h,u)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col[u]}" fill-opacity=".35" stroke="${col[u]}"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle">${u+1}</text>`;
+let g='';['FDMA','TDMA','CDMA','OFDMA'].forEach((n,k)=>{const x=k*192+4;g+=`<text x="${x+86}" y="14" text-anchor="middle">${n}</text>`;
+for(let i=0;i<4;i++){if(k===0)g+=cell(x,24+i*40,172,38,i);if(k===1)g+=cell(x+i*43,24,41,158,i);if(k===2)g+=cell(x+i*12,24+i*12,136,122,i);if(k===3)for(let j=0;j<4;j++)g+=cell(x+j*43,24+i*40,41,38,(i+2*j+(j>1?1:0))%4)}});
+$('grid',S(772,190,g));
+let b='<path d="M50 10V200H740" fill="none" stroke="var(--mut)"/>';[[2,''],[1,'6 4']].forEach(([k,dash])=>{let d='';for(let i=0;i<=300;i++){const G=i/100;d+=(i?'L':'M')+(50+G*230)+' '+(200-G*Math.exp(-k*G)*450)}b+=`<path d="${d}" fill="none" stroke="var(--a)" stroke-width="2" stroke-dasharray="${dash}"/>`});
+for(let i=0;i<=3;i++)b+=`<text x="${50+i*230}" y="217" text-anchor="middle">${i}</text>`;for(const v of [0,.1,.2,.3,.4])b+=`<text x="44" y="${204-v*450}" text-anchor="end">${v}</text>`;
+$('al',S(760,225,b+'<text x="56" y="16">S</text><text x="750" y="217">G</text>'));
+</script></body></html>

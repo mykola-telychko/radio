@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.1 Напрямні (дротові) середовища</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d2329;--mut:#66707a;--line:#d9d5cc;--a:#0b6e75;--b:#b4541c}@media(prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e6e3dc;--mut:#98a2ab;--line:#2e353c;--a:#4fc3cb;--b:#f0a368}}body{margin:0 auto;max-width:820px;padding:24px 16px 64px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}h2{margin-top:32px;border-bottom:1px solid var(--line)}a{color:var(--a)}svg{width:100%;height:auto;display:block;font:13px system-ui,sans-serif;fill:var(--fg)}figure{margin:18px 0}figcaption{color:var(--mut);font-size:.9rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left}.f{font-family:Georgia,serif;font-size:1.15rem;text-align:center;margin:12px 0}</style></head><body>
+<p><a href="Зміст телекомунікацій.html">← Зміст</a></p>
+<h1>2.1 Напрямні (дротові) середовища</h1>
+<p>Напрямне середовище веде електромагнітну хвилю вздовж фізичної конструкції. Якщо довжина лінії порівнянна з довжиною хвилі, її треба розглядати як лінію передавання з хвильовим опором Z₀.</p>
+<h2>Перерізи</h2>
+<figure><div id="cross"></div><figcaption>Вита пара, коаксіальний кабель, прямокутний хвилевід.</figcaption></figure>
+<h2>Модель лінії</h2>
+<figure><div id="rlgc"></div><figcaption>Елементарний відрізок: погонні опір R′, індуктивність L′, провідність G′ та ємність C′.</figcaption></figure>
+<div class="f">Z₀ = √((R′ + jωL′) / (G′ + jωC′)) ; без втрат Z₀ = √(L′/C′)</div>
+<p>Коефіцієнт відбиття від навантаження: Γ = (Z<sub>L</sub> − Z₀)/(Z<sub>L</sub> + Z₀). Узгоджена лінія (Z<sub>L</sub> = Z₀) не відбиває.</p>
+<h2>Вита пара</h2>
+<p>Скручування зменшує наводки: завади в сусідніх півкроках компенсуються, а приймач бере різницю напруг. Z₀ зазвичай 100 Ом.</p>
+<table><tr><th>Категорія</th><th>Смуга</th><th>Ethernet (до 100 м, якщо не вказано)</th></tr><tr><td>Cat 5e</td><td>100 МГц</td><td>1 Гбіт/с</td></tr><tr><td>Cat 6</td><td>250 МГц</td><td>10 Гбіт/с лише на коротших лініях (близько 55 м)</td></tr><tr><td>Cat 6A</td><td>500 МГц</td><td>10 Гбіт/с</td></tr><tr><td>Cat 8</td><td>2000 МГц</td><td>25/40 Гбіт/с до 30 м</td></tr></table>
+<h2>Коаксіальний кабель</h2>
+<div class="f">Z₀ ≈ (60/√ε<sub>r</sub>) · ln(D/d)</div>
+<p>D — внутрішній діаметр екрана, d — діаметр жили. Для поліетилену (ε<sub>r</sub> ≈ 2,25) 50 Ом виходить при D/d ≈ 3,5, а коефіцієнт укорочення ≈ 0,66. Типові значення: 50 Ом (радіо), 75 Ом (телебачення).</p>
+<h2>Скін-ефект</h2>
+<p>На високих частотах струм тече в тонкому поверхневому шарі, тому втрати в провіднику ростуть приблизно як √f.</p>
+<figure><div id="skin"></div><figcaption>Глибина скін-шару в міді, мкм.</figcaption></figure>
+<h2>Хвилевід</h2>
+<p>Порожниста металева труба передає лише частоти вище критичної. Для основної моди TE₁₀: f<sub>c</sub> = c/(2a). Для WR-90 (a = 22,86 мм) f<sub>c</sub> ≈ 6,56 ГГц.</p>
+<h2>Лінії електропередавання (PLC)</h2>
+<p>Дані накладаються на силову мережу. Вузькосмугові системи (G3-PLC, PRIME; до сотень кГц) служать для лічильників, широкосмугові (HomePlug, G.hn; мегагерци й вище) — для домашніх мереж. Головні проблеми: імпульсні шуми, змінний імпеданс і випромінювання.</p>
+<h2 id="how">Диференційна передача по витій парі</h2>
+<figure id="howfig"><svg viewBox="0 0 760 74"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="context-stroke" style="fill:var(--b)"/></marker></defs><rect x="4" y="8" width="171.5" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="89.75" y="33" text-anchor="middle">передавач:</text><text x="89.75" y="51" text-anchor="middle">+сигнал і −сигнал</text><path d="M175.5 37H196.5" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="197.5" y="8" width="171.5" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="283.25" y="33" text-anchor="middle">завада додається</text><text x="283.25" y="51" text-anchor="middle">до обох проводів</text><path d="M369 37H390" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="391" y="8" width="171.5" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="476.75" y="33" text-anchor="middle">приймач віднімає:</text><text x="476.75" y="51" text-anchor="middle">(+) − (−)</text><path d="M562.5 37H583.5" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="584.5" y="8" width="171.5" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="670.25" y="33" text-anchor="middle">корисний сигнал</text><text x="670.25" y="51" text-anchor="middle">подвоєно, заваду знято</text></svg><figcaption>Скручування робить наведену заваду майже однаковою на обох проводах.</figcaption></figure>
+<h2>Джерела</h2>
+<ul>
+<li>Німеччина: <a href="https://ifi-ed.tu-clausthal.de/fileadmin/IFI-ED/documents/Lehre_und_Studium/Vorlesungen/Elektronik_I/E1F9.pdf">G. Kemnitz, Leitungen (TU Clausthal)</a></li>
+<li>Франція: <a href="https://instru.lpem.espci.fr/sites/instru.lpem.espci.fr/IMG/pdf/cours_lignes_de_transmission_-_t.ditchi_-_2025-2.pdf">T. Ditchi, Lignes de transmission (2025)</a></li>
+<li>Японія: <a href="https://fhirose.yz.yamagata-u.ac.jp/img/Denso44.pdf">Yamagata University, 伝送線路</a>; <a href="https://www.analog.com/jp/lp/003/jp-web-lab/tnj-039.html">Analog Devices Japan, TNJ-039</a></li>
+<li>Велика Британія: <a href="https://anlage.umd.edu/Microwave%20Measurements%20for%20Personal%20Web%20Site/Transmission%20Lines-Basic%20Principles01515900.pdf">R. Collier (Cambridge), Transmission Lines: Basic Principles</a>; <a href="https://www2.ph.ed.ac.uk/%7Eeisenhar/teaching/EM/2012_EM_LectureNotes_09.pdf">University of Edinburgh, AC circuits and transmission lines</a></li>
+<li>США: <a href="https://www.physics.wisc.edu/courses/home/spring2021/623/sn/1-Transmission_Line_notes.pdf">M. Thompson, Transmission Lines (University of Wisconsin)</a></li>
+</ul>
+<script>
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}">${b}</svg>`,$=(i,h)=>document.getElementById(i).innerHTML=h;
+const c=(x,y,r,f,s='fg')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="var(--${s})" stroke-width="2"/>`,t=(x,y,v,an='middle')=>`<text x="${x}" y="${y}" text-anchor="${an}">${v}</text>`,p=(d,s='fg')=>`<path d="${d}" fill="none" stroke="var(--${s})" stroke-width="2"/>`;
+let tw='',tw2='';for(let i=0;i<=200;i++){const x=20+i,y=80+22*Math.sin(i/16),y2=80-22*Math.sin(i/16);tw+=(i?'L':'M')+x+' '+y;tw2+=(i?'L':'M')+x+' '+y2}
+$('cross',S(760,180,p(tw,'a')+p(tw2,'b')+t(120,160,'вита пара')+c(380,75,62,'none')+c(380,75,52,'var(--line)')+c(380,75,15,'var(--b)')+t(380,160,'коаксіальний')+t(455,45,'екран','start')+p('M448 42L432 40','mut')+t(380,110,'діелектрик')+`<rect x="540" y="25" width="190" height="95" fill="none" stroke="var(--fg)" stroke-width="8"/>`+p('M548 72H722','a')+t(635,65,'a')+t(635,160,'хвилевід')));
+const box=(x,y,w,h,l)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--bg)" stroke="var(--a)" stroke-width="2"/>`+t(x+w/2,y+h/2+5,l);
+$('rlgc',S(760,170,p('M60 30H700M60 140H700M440 30V140M540 30V140')+box(150,16,90,28,'R′ dx')+box(290,16,90,28,'L′ dx')+box(415,70,50,34,'G′')+box(515,70,50,34,'C′')+t(30,35,'вхід')+t(730,35,'вихід')));
+let b=p('M60 10V200H740','mut'),d='';const X=l=>60+(l-3)/6*680,Y=v=>200-(Math.log10(v)-0)/4*190;
+for(let i=0;i<=120;i++){const l=3+i/20,f=10**l,delta=Math.sqrt(1.68e-8/(Math.PI*f*4e-7*Math.PI))*1e6;d+=(i?'L':'M')+X(l)+' '+Y(delta)}
+['1 кГц','10 кГц','100 кГц','1 МГц','10 МГц','100 МГц','1 ГГц'].forEach((s,i)=>b+=t(X(3+i),218,s));[1,10,100,1000,10000].forEach(v=>b+=t(52,Y(v)+4,v,'end'));
+$('skin',S(760,225,b+p(d,'a')+t(68,18,'δ, мкм','start')));
+</script></body></html>

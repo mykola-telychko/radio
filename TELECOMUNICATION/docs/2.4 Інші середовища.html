@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.4 Інші середовища</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d2329;--mut:#66707a;--line:#d9d5cc;--a:#0b6e75;--b:#b4541c}@media(prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e6e3dc;--mut:#98a2ab;--line:#2e353c;--a:#4fc3cb;--b:#f0a368}}body{margin:0 auto;max-width:820px;padding:24px 16px 64px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}h2{margin-top:32px;border-bottom:1px solid var(--line)}a{color:var(--a)}svg{width:100%;height:auto;display:block;font:13px system-ui,sans-serif;fill:var(--fg)}figure{margin:18px 0}figcaption{color:var(--mut);font-size:.9rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:5px 8px;text-align:center}th{text-align:left}</style></head><body>
+<p><a href="Зміст телекомунікацій.html">← Зміст</a></p>
+<h1>2.4 Інші середовища</h1>
+<h2>Підводний акустичний зв'язок</h2>
+<p>Радіохвилі у воді швидко згасають, тому на великі відстані використовують звук. Це суміжна галузь: хвиля тут механічна, а не електромагнітна.</p>
+<figure><div id="sea"></div><figcaption>Багатопроменевість: прямий шлях і відбиття від поверхні та дна.</figcaption></figure>
+<ul><li>Швидкість звуку ≈ 1500 м/с, приблизно у 200 000 разів менша за швидкість світла: великі затримки та сильний ефект Доплера.</li><li>Смуга вузька, зазвичай кілогерци або десятки кілогерц.</li><li>Луни розтягуються на багато символів.</li></ul>
+<figure><div id="thorp"></div><figcaption>Поглинання звуку в морській воді за емпіричною формулою Торпа, дБ/км. Вища частота — менша дальність.</figcaption></figure>
+<p>На коротких дистанціях застосовують також синьо-зелене світло, а дуже низькі радіочастоти (VLF) проникають на невелику глибину й служать для зв'язку з підводними човнами.</p>
+<h2>Квантовий канал</h2>
+<p>Квантовий канал передає квантові стани, найчастіше окремі фотони, волокном або відкритим простором. Головне практичне застосування — квантовий розподіл ключів (QKD). Самі дані йдуть звичайним каналом.</p>
+<figure><div id="qkd"></div><figcaption>Схема QKD: квантовий канал і автентифікований класичний канал.</figcaption></figure>
+<h3>Спрощений приклад BB84 (без шуму)</h3>
+<table><tr><th>Біт Аліси</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><th>Базис Аліси</th><td>+</td><td>×</td><td>×</td><td>+</td><td>+</td><td>×</td></tr><tr><th>Базис Боба</th><td>+</td><td>+</td><td>×</td><td>×</td><td>+</td><td>×</td></tr><tr><th>Біт ключа</th><td>1</td><td>—</td><td>1</td><td>—</td><td>0</td><td>0</td></tr></table>
+<p>Залишають лише біти з однаковими базисами. Перехоплення вносить помилки, які можна виявити, порівнявши частину ключа.</p>
+<h3>Обмеження</h3>
+<ul><li>Квантовий стан не можна скопіювати, тому звичайні підсилювачі не підходять; на великих відстанях потрібні довірені вузли або супутники.</li><li>Потрібні спеціальна інфраструктура та окрема автентифікація.</li><li>Французьке агентство ANSSI та німецьке BSI (разом із нідерландськими й шведськими партнерами) вважають QKD придатним поки для вузьких випадків і радять насамперед впроваджувати постквантову криптографію.</li></ul>
+<h2 id="how">Квантовий розподіл ключа (BB84)</h2>
+<figure id="howfig"><svg viewBox="0 0 760 298"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="context-stroke" style="fill:var(--b)"/></marker></defs><rect x="105" y="4" width="170" height="34" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="190" y="26" text-anchor="middle">Аліса</text><path d="M190 38V298" stroke="var(--line)" stroke-width="2"/><rect x="485" y="4" width="170" height="34" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="570" y="26" text-anchor="middle">Боб</text><path d="M570 38V298" stroke="var(--line)" stroke-width="2"/><path d="M190 72H568" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><text x="380" y="65" text-anchor="middle">фотони: випадкові біти у випадкових базисах</text><rect x="462" y="90" width="216" height="28" rx="6" fill="var(--bg)" stroke="var(--a)"/><text x="570" y="109" text-anchor="middle">вимірює у випадкових базисах</text><path d="M570 148H192" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><text x="380" y="141" text-anchor="middle">відкритий канал: які базиси вживав</text><path d="M190 186H568" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><text x="380" y="179" text-anchor="middle">які з них збіглися</text><path d="M190 224H568" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><text x="380" y="217" text-anchor="middle">перевірка частки помилок на вибірці</text><path d="M570 262H192" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><text x="380" y="255" text-anchor="middle">виправлення помилок і стиснення ключа</text></svg><figcaption>Перехоплення змінює стани фотонів і підвищує частку помилок. Відкритий канал має бути автентифікований.</figcaption></figure>
+<h2>Джерела</h2>
+<ul>
+<li>США: <a href="https://www.mit.edu/~millitsa/resources/pdfs/joema.pdf">M. Stojanovic (MIT), підводний акустичний зв'язок</a></li>
+<li>Японія: <a href="https://www.jamstec.go.jp/mesc/e/uatrg/">JAMSTEC, Underwater Acoustic Technology</a>; <a href="https://www.nict.go.jp/en/std/lde9n2000000aok4-att/NICT_NEWS_2021-486_E.pdf">NICT News, Tokyo QKD Network (2021)</a></li>
+<li>Франція: <a href="https://cyber.gouv.fr/en/publications/jointly-led-international-publications/position-paper-on-quantum-key-distribution/">ANSSI, Position Paper on QKD (2024)</a></li>
+<li>Німеччина: <a href="https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Quantum_Positionspapier.html">BSI, Position Paper on QKD</a></li>
+<li>Велика Британія: <a href="https://quantumcommshub.net/wp-content/uploads/2024/10/60203_Quantum-10-Year-Report_Digital_Lowres.pdf">Quantum Communications Hub, 10 Year Report</a></li>
+</ul>
+<script>
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}">${b}</svg>`,$=(i,h)=>document.getElementById(i).innerHTML=h;
+const t=(x,y,v,an='middle')=>`<text x="${x}" y="${y}" text-anchor="${an}">${v}</text>`,p=(d,s='fg',e='')=>`<path d="${d}" fill="none" stroke="var(--${s})" stroke-width="2" ${e}/>`;
+$('sea',S(760,190,p('M0 30Q95 18 190 30T380 30T570 30T760 30','a')+p('M0 165H760','mut')+p('M80 100H680','b')+p('M80 100L380 30L680 100M80 100L380 165L680 100','b','stroke-dasharray="6 4"')+t(60,104,'TX')+t(705,104,'RX')+t(380,94,'прямий')+t(700,22,'поверхня')+t(700,183,'дно')));
+let b=p('M60 10V200H740','mut'),q='';const X=f=>60+f/100*680,Y=v=>200-v/40*185;
+for(let f=1;f<=100;f++){const g=f*f,a=.11*g/(1+g)+44*g/(4100+g)+2.75e-4*g+.003;q+=(f>1?'L':'M')+X(f)+' '+Y(a)}
+for(let f=0;f<=100;f+=20)b+=t(X(f),218,f);for(let v=0;v<=40;v+=10)b+=t(52,Y(v)+4,v,'end');
+$('thorp',S(760,235,b+p(q,'a')+t(68,18,'дБ/км','start')+t(740,233,'кГц','end')));
+const box=(x,l)=>`<rect x="${x}" y="40" width="140" height="80" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/>`+t(x+70,85,l);
+$('qkd',S(760,160,box(40,'Аліса')+box(580,'Боб')+p('M180 60H580','b')+t(380,50,'квантовий канал (фотони)')+p('M180 100H580','a','stroke-dasharray="6 4"')+t(380,120,'класичний автентифікований канал')+t(380,85,'Єва? → зростає рівень помилок')));
+</script></body></html>

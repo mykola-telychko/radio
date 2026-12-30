@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4.4 Фіксований радіозв'язок</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d2329;--mut:#66707a;--line:#d9d5cc;--a:#0b6e75;--b:#b4541c}@media(prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e6e3dc;--mut:#98a2ab;--line:#2e353c;--a:#4fc3cb;--b:#f0a368}}body{margin:0 auto;max-width:820px;padding:24px 16px 64px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}h2{margin-top:32px;border-bottom:1px solid var(--line)}a{color:var(--a)}svg{width:100%;height:auto;display:block;font:13px system-ui,sans-serif;fill:var(--fg)}figure{margin:18px 0}figcaption{color:var(--mut);font-size:.9rem}label{display:block}input{vertical-align:middle;width:45%}.r{font-size:1.15rem}</style></head><body>
+<p><a href="Зміст телекомунікацій.html">← Зміст</a></p>
+<h1>4.4 Фіксований радіозв'язок</h1>
+<h2>Радіорелейні лінії</h2>
+<p>Вузькі промені між нерухомими антенами: транспорт для базових станцій, резерв волокна, зв'язок у важкодоступних місцях. Типові діапазони від 6 до 86 ГГц.</p>
+<figure><div id="rr"></div><figcaption>Ретранслятори ділять трасу на прольоти прямої видимості.</figcaption></figure>
+<h2>Бюджет лінії</h2>
+<label>Частота, ГГц <input id="f" type="range" min="6" max="80" value="18"> <b></b></label>
+<label>Довжина, км <input id="d" type="range" min="1" max="50" value="10"> <b></b></label>
+<label>Потужність передавача, дБм <input id="pt" type="range" min="0" max="30" value="20"> <b></b></label>
+<label>Підсилення кожної антени, дБі <input id="g" type="range" min="20" max="50" value="38"> <b></b></label>
+<label>Чутливість приймача, дБм <input id="s" type="range" min="-90" max="-40" value="-70"> <b></b></label>
+<p class="r" id="res"></p>
+<p><small>Лише втрати у вільному просторі. Дощ, гази, фідери та багатопроменевість тут не враховано; для проєктування користуються методикою ITU-R P.530.</small></p>
+<h2>Фіксований бездротовий доступ (FWA)</h2>
+<figure><div id="fwa"></div><figcaption>Одна базова станція обслуговує багато нерухомих абонентів (точка — багато точок), часто на технологіях 4G/5G.</figcaption></figure>
+<h2 id="how">Склад радіорелейної станції</h2>
+<figure id="howfig"><svg viewBox="0 0 760 74"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="context-stroke" style="fill:var(--b)"/></marker></defs><rect x="4" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="70.4" y="33" text-anchor="middle">мережа</text><text x="70.4" y="51" text-anchor="middle">Ethernet</text><path d="M136.8 37H157.8" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="158.8" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="225.2" y="33" text-anchor="middle">внутрішній блок:</text><text x="225.2" y="51" text-anchor="middle">модем, кодування</text><path d="M291.6 37H312.6" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="313.6" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="380" y="42" text-anchor="middle">кабель</text><path d="M446.4 37H467.4" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="468.4" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="534.8" y="24" text-anchor="middle">зовнішній блок:</text><text x="534.8" y="42" text-anchor="middle">радіочастота,</text><text x="534.8" y="60" text-anchor="middle">підсилення</text><path d="M601.2 37H622.2" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="623.2" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="689.6" y="33" text-anchor="middle">параболічна</text><text x="689.6" y="51" text-anchor="middle">антена</text></svg><figcaption>Для прийому той самий шлях проходиться у зворотному напрямку; передавання і прийом зазвичай на різних частотах.</figcaption></figure>
+<h2>Джерела</h2><ul>
+<li>Велика Британія: <a href="https://www.ofcom.org.uk/spectrum/radio-equipment/fixed-terrestrial-links?language=en">Ofcom, фіксовані наземні лінії</a>; <a href="https://www.ofcom.org.uk/__data/assets/pdf_file/0017/92204/ofw446.pdf">OfW 446, критерії призначення частот</a></li>
+<li>Міжнародні: <a href="https://www.itu.int/dms_pubrec/itu-r/rec/p/r-rec-p.530-19-202509-I!!PDF-E.pdf">ITU-R P.530-19, проєктування ліній прямої видимості</a></li>
+<li>Німеччина: <a href="https://www.bundesnetzagentur.de/Frequenzplan">Bundesnetzagentur, Frequenzplan</a></li>
+<li>Франція: <a href="https://www.anfr.fr/fileadmin/mediatheque/documents/tnrbf/TNRBF_2026-05-26c.pdf">ANFR, TNRBF</a></li>
+<li>США: <a href="https://www.fcc.gov/sites/default/files/fcctable.docx">FCC, таблиця розподілу частот</a></li>
+</ul>
+<p><small>Японських матеріалів саме на цю тему я не підібрав.</small></p>
+<script>
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}">${b}</svg>`,$=(i,h)=>document.getElementById(i).innerHTML=h,E=i=>document.getElementById(i);
+const t=(x,y,v,an='middle')=>`<text x="${x}" y="${y}" text-anchor="${an}">${v}</text>`,p=(d,s='fg',e='')=>`<path d="${d}" fill="none" stroke="var(--${s})" stroke-width="2" ${e}/>`;
+const mast=(x,y)=>p(`M${x} ${y}V${y-60}M${x-12} ${y}L${x} ${y-60}L${x+12} ${y}`)+`<circle cx="${x}" cy="${y-60}" r="7" fill="var(--a)"/>`;
+$('rr',S(760,150,p('M0 135Q100 135 160 135L260 90L360 135H500Q560 60 640 110L760 130','mut')+mast(70,135)+mast(260,90)+mast(700,120)+p('M70 75L260 30L700 60','b','stroke-dasharray="7 4"')+t(70,148,'вузол A')+t(260,148,'ретранслятор')+t(700,148,'вузол B')));
+const house=(x,y)=>p(`M${x-18} ${y}v-20l18-14l18 14v20z`);let f=mast(130,140);[[420,60],[560,110],[500,160],[680,90]].forEach(([x,y])=>f+=p(`M130 80L${x} ${y-22}`,'b','stroke-dasharray="5 4"')+house(x,y));$('fwa',S(760,170,f));
+function calc(){const v=i=>+E(i).value;document.querySelectorAll('label').forEach(l=>l.querySelector('b').textContent=l.querySelector('input').value);
+const L=92.45+20*Math.log10(v('f'))+20*Math.log10(v('d')),rx=v('pt')+2*v('g')-L,m=rx-v('s');
+E('res').textContent=`Втрати ${L.toFixed(1)} дБ · сигнал на вході ${rx.toFixed(1)} дБм · запас ${m.toFixed(1)} дБ`}
+document.querySelectorAll('input').forEach(i=>i.oninput=calc);calc();
+</script></body></html>

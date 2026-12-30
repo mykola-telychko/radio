@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6.2 Телебачення: DVB-T2, DVB-S2, DVB-C, ATSC</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d2329;--mut:#66707a;--line:#d9d5cc;--a:#0b6e75;--b:#b4541c}@media(prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e6e3dc;--mut:#98a2ab;--line:#2e353c;--a:#4fc3cb;--b:#f0a368}}body{margin:0 auto;max-width:820px;padding:24px 16px 64px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}h2{margin-top:32px;border-bottom:1px solid var(--line)}a{color:var(--a)}svg{width:100%;height:auto;display:block;font:13px system-ui,sans-serif;fill:var(--fg)}figure{margin:18px 0}figcaption{color:var(--mut);font-size:.9rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left}</style></head><body>
+<p><a href="Зміст телекомунікацій.html">← Зміст</a></p>
+<h1>6.2 Телебачення</h1>
+<h2>Ланцюжок цифрового ТБ</h2>
+<figure><div id="chain"></div><figcaption>Той самий потік можна передати ефіром, супутником або кабелем; відрізняються кодування та модуляція.</figcaption></figure>
+<h2>Стандарти</h2>
+<table><tr><th>Стандарт</th><th>Середовище</th><th>Модуляція</th><th>Де</th></tr><tr><td>DVB-T2</td><td>ефір</td><td>OFDM, до 256QAM</td><td>Європа, зокрема Україна, та ін.</td></tr><tr><td>DVB-S2 / S2X</td><td>супутник</td><td>QPSK, APSK</td><td>широко у світі</td></tr><tr><td>DVB-C / C2</td><td>кабель</td><td>QAM / OFDM з QAM</td><td>Європа та ін.</td></tr><tr><td>ATSC 1.0 / 3.0</td><td>ефір</td><td>8-VSB / OFDM</td><td>США, Південна Корея та ін.</td></tr><tr><td>ISDB-T</td><td>ефір</td><td>сегментована OFDM</td><td>Японія, Бразилія та ін.</td></tr><tr><td>DTMB</td><td>ефір</td><td>власна схема</td><td>Китай</td></tr></table>
+<h2>Одночастотна мережа (SFN)</h2>
+<figure><div id="sfn"></div><figcaption>Передавачі випромінюють однаковий сигнал на одній частоті; захисний інтервал OFDM дозволяє приймачу не боятися затриманої копії.</figcaption></figure>
+<p>Відстань, яку радіохвиля проходить за захисний інтервал 224 мкс (приклад для DVB-T: режим 8K, інтервал 1/4), — близько 67 км. Саме такий масштаб різниці шляхів приймач витримує.</p>
+<h2>Джерела</h2><ul>
+<li>Міжнародні: <a href="https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.2295-5-2025-PDF-E.pdf">ITU-R BT.2295, системи наземного цифрового ТБ</a>; <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1877-4-202606-I!!PDF-E.pdf">ITU-R BT.1877-4, системи другого покоління</a></li>
+<li>США: <a href="https://atsc.org/standards/atsc-3-0-standards/">ATSC, стандарти ATSC 3.0</a></li>
+</ul>
+<p><small>Німецьких, французьких, японських і британських матеріалів саме на цю тему я не підібрав.</small></p>
+<script>
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}">${b}</svg>`,$=(i,h)=>document.getElementById(i).innerHTML=h;
+const t=(x,y,v,an='middle')=>`<text x="${x}" y="${y}" text-anchor="${an}">${v}</text>`,p=(d,s='fg',e='')=>`<path d="${d}" fill="none" stroke="var(--${s})" stroke-width="2" ${e}/>`;
+let b='';[['відео й звук','камери, мікрофони'],['стиснення','H.264, HEVC'],['мультиплекс','кілька програм'],['захист','коди корекції'],['модуляція','OFDM, QAM']].forEach(([a,c],i)=>{const x=4+i*153;b+=`<rect x="${x}" y="15" width="138" height="56" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/>`+t(x+69,39,a)+t(x+69,59,c);if(i<4)b+=p(`M${x+138} 43h15`,'b')});$('chain',S(760,85,b));
+const tw=x=>p(`M${x-16} 150L${x} 50L${x+16} 150`)+`<circle cx="${x}" cy="50" r="7" fill="var(--a)"/>`;
+$('sfn',S(760,175,tw(90)+tw(670)+p('M90 50L300 140','b','stroke-dasharray="7 4"')+p('M670 50L300 140','a','stroke-dasharray="7 4"')+`<rect x="285" y="135" width="30" height="20" fill="var(--b)"/>`+t(300,170,'приймач')+t(170,120,'коротший шлях')+t(520,85,'довший шлях')+t(90,170,'передавач 1')+t(670,170,'передавач 2')));
+</script></body></html>

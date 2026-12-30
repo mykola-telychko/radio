@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.2 Оптичні середовища</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d2329;--mut:#66707a;--line:#d9d5cc;--a:#0b6e75;--b:#b4541c}@media(prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e6e3dc;--mut:#98a2ab;--line:#2e353c;--a:#4fc3cb;--b:#f0a368}}body{margin:0 auto;max-width:820px;padding:24px 16px 64px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}h2{margin-top:32px;border-bottom:1px solid var(--line)}a{color:var(--a)}svg{width:100%;height:auto;display:block;font:13px system-ui,sans-serif;fill:var(--fg)}figure{margin:18px 0}figcaption{color:var(--mut);font-size:.9rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left}.f{font-family:Georgia,serif;font-size:1.15rem;text-align:center;margin:12px 0}</style></head><body>
+<p><a href="Зміст телекомунікацій.html">← Зміст</a></p>
+<h1>2.2 Оптичні середовища</h1>
+<p>Інформацію переносить світло: у скляному чи полімерному волокні або відкритим простором. Переваги: величезна смуга, малі втрати, нечутливість до електромагнітних завад.</p>
+<h2>Повне внутрішнє відбиття</h2>
+<p>Серцевина має трохи більший показник заломлення n₁, ніж оболонка n₂. Промінь, що падає на межу під кутом, більшим за критичний, лишається в серцевині.</p>
+<div class="f">sin θ<sub>c</sub> = n₂/n₁ ; NA = √(n₁² − n₂²)</div>
+<p>Приклад: n₁ = 1,468, n₂ = 1,463 дають θ<sub>c</sub> ≈ 85° від нормалі та NA ≈ 0,12.</p>
+<figure><div id="ray"></div><figcaption>Зверху багатомодове волокно (багато шляхів), знизу одномодове (одна мода; промінь показано умовно).</figcaption></figure>
+<h2>Одномодове і багатомодове</h2>
+<table><tr><th></th><th>Одномодове</th><th>Багатомодове</th></tr><tr><td>Серцевина / оболонка</td><td>≈ 9 / 125 мкм</td><td>50 або 62,5 / 125 мкм</td></tr><tr><td>Довжини хвиль</td><td>1310, 1550 нм</td><td>850, 1300 нм</td></tr><tr><td>Обмеження</td><td>хроматична й поляризаційна дисперсія, нелінійність</td><td>міжмодова дисперсія</td></tr><tr><td>Застосування</td><td>магістралі, FTTH</td><td>будівлі, дата-центри</td></tr></table>
+<p>Умова одномодовості: V = 2πa·NA/λ &lt; 2,405 (a — радіус серцевини).</p>
+<h2>Втрати</h2>
+<figure><div id="att"></div><figcaption>Спрощена модельна крива для кварцового волокна, дБ/км: релеївське розсіяння (~1/λ⁴), «водяний пік» OH біля 1383 нм та інфрачервоне поглинання. Це не виміряні дані.</figcaption></figure>
+<p>Типово: близько 0,35 дБ/км на 1310 нм і 0,2 дБ/км на 1550 нм. У волокнах G.652.D водяний пік практично усунуто. Смуга C (1530–1565 нм) збігається з робочою смугою ербієвих підсилювачів EDFA, а WDM передає в одному волокні багато довжин хвиль.</p>
+<h2>Відкритий простір</h2>
+<ul><li><b>FSO:</b> лазерна лінія між будівлями або супутниками. На Землі її головний ворог туман.</li><li><b>Li-Fi:</b> передавання мерехтінням світлодіодів; є стандарт IEEE 802.11bb (2023).</li><li><b>Інфрачервоний зв'язок:</b> пульти керування, IrDA. Світло не проходить крізь стіни.</li></ul>
+<h2 id="how">Лінія з хвильовим ущільненням (WDM)</h2>
+<figure id="howfig"><svg viewBox="0 0 760 74"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="context-stroke" style="fill:var(--b)"/></marker></defs><rect x="4" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="70.4" y="33" text-anchor="middle">лазери</text><text x="70.4" y="51" text-anchor="middle">λ1 … λn</text><path d="M136.8 37H157.8" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="158.8" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="225.2" y="42" text-anchor="middle">мультиплексор</text><path d="M291.6 37H312.6" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="313.6" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="380" y="33" text-anchor="middle">волокно +</text><text x="380" y="51" text-anchor="middle">підсилювачі EDFA</text><path d="M446.4 37H467.4" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="468.4" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="534.8" y="42" text-anchor="middle">демультиплексор</text><path d="M601.2 37H622.2" fill="none" stroke="var(--b)" stroke-width="2" marker-end="url(#ar)"/><rect x="623.2" y="8" width="132.8" height="58" rx="8" fill="none" stroke="var(--a)" stroke-width="2"/><text x="689.6" y="33" text-anchor="middle">фотоприймачі</text><text x="689.6" y="51" text-anchor="middle">λ1 … λn</text></svg><figcaption>Кожна довжина хвилі — окремий канал; підсилювач підсилює всі разом без перетворення в електрику.</figcaption></figure>
+<h2>Джерела</h2>
+<ul>
+<li>Німеччина: <a href="https://epub.sub.uni-hamburg.de/epub/volltexte/2010/4937/pdf/script.pdf">Universität Hamburg, скрипт з оптичних хвилеводів</a>; <a href="https://www.uni-due.de/imperia/md/content/physik/studium/praktika/fp/2.7lichtwellenleiter_2020.pdf">Universität Duisburg-Essen, Lichtwellenleiter</a></li>
+<li>Франція: <a href="https://moodle1.u-bordeaux.fr/pluginfile.php/158673/mod_resource/content/1/Cours_Fibre%20optique.pdf">CNAM, La fibre optique</a>; <a href="https://master-eea.univ-tlse3.fr/wp-content/uploads/2020/09/Poly-FO-M2-ESET-2021.pdf">Université Toulouse III, полікопія з волоконної оптики</a></li>
+<li>Японія: <a href="https://www.nict.go.jp/publication/shuppan/kihou-journal/houkoku69-2_HTML/2023N-01-00.pdf">NICT, огляд фотонних мереж</a>; <a href="https://www.ttc.or.jp/download_file/3129/300">TTC JT-G652, одномодове волокно</a></li>
+<li>Велика Британія: <a href="https://www.southampton.ac.uk/research/groups/optical-fibre-communications">University of Southampton, Optical Fibre Communications</a></li>
+<li>США: <a href="https://web.mit.edu/6.014/www/handouts/lecture18_notes.pdf">MIT 6.014, Optical Communications</a>; <a href="https://ocw.mit.edu/courses/res-6-005-understanding-lasers-and-fiberoptics-spring-2008/resources/fiberoptics-fundamentals/">MIT OCW, Fiberoptics Fundamentals</a></li>
+</ul>
+<script>
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}">${b}</svg>`,$=(i,h)=>document.getElementById(i).innerHTML=h;
+const t=(x,y,v,an='middle')=>`<text x="${x}" y="${y}" text-anchor="${an}">${v}</text>`,p=(d,s='fg',e='')=>`<path d="${d}" fill="none" stroke="var(--${s})" stroke-width="2" ${e}/>`;
+const zig=(amp,y,n,s)=>{let d=`M20 ${y}`;for(let i=0;i<n;i++){const x=20+720*(i+.5)/n;d+=`L${x} ${y+(i%2?amp:-amp)}`}return p(d+`L740 ${y}`,s)};
+const fiber=(y,h)=>`<rect x="20" y="${y-45}" width="720" height="90" fill="var(--line)" fill-opacity=".5"/><rect x="20" y="${y-h}" width="720" height="${2*h}" fill="var(--bg)" stroke="var(--fg)"/>`;
+$('ray',S(760,220,fiber(55,28)+zig(28,55,8,'a')+zig(28,55,4,'b')+p('M20 55H740','mut')+fiber(165,6)+p('M20 165H740','a')+t(380,112,'n₂ — оболонка, n₁ — серцевина')));
+let b=p('M60 10V200H740','mut'),d='';const X=l=>60+(l-.8)/.9*680,Y=v=>200-v/2.5*185;
+for(let i=0;i<=450;i++){const l=.8+i/500,a=.9/l**4+6e11*Math.exp(-48/l)+.5*Math.exp(-(((l-1.383)/.018)**2));d+=(i?'L':'M')+X(l)+' '+Y(Math.min(a,2.5))}
+[.85,1.0,1.31,1.55,1.7].forEach(l=>b+=t(X(l),218,Math.round(l*1000)+' нм'));[0,.5,1,1.5,2,2.5].forEach(v=>b+=t(52,Y(v)+4,v,'end'));
+$('att',S(760,225,`<rect x="${X(1.53)}" y="10" width="${X(1.565)-X(1.53)}" height="190" fill="var(--b)" fill-opacity=".18"/>`+t(X(1.548),24,'C')+b+p(d,'a')+t(68,18,'дБ/км','start')));
+</script></body></html>

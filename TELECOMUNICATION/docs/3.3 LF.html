@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3.3 LF — 30–300 кГц</title>
+<style>:root{--bg:#fbfaf7;--fg:#1d2329;--mut:#66707a;--line:#d9d5cc;--a:#0b6e75;--b:#b4541c}@media(prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e6e3dc;--mut:#98a2ab;--line:#2e353c;--a:#4fc3cb;--b:#f0a368}}body{margin:0 auto;max-width:820px;padding:24px 16px 64px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}h2{margin-top:32px;border-bottom:1px solid var(--line)}a{color:var(--a)}svg{width:100%;height:auto;display:block;font:13px system-ui,sans-serif;fill:var(--fg)}figure{margin:18px 0}figcaption{color:var(--mut);font-size:.9rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left}</style></head><body>
+<p><a href="Зміст телекомунікацій.html">← Зміст</a></p>
+<h1>3.3 LF — 30–300 кГц</h1>
+<figure><div id="spec"></div><figcaption>Місце в спектрі (логарифмічна шкала).</figcaption></figure>
+<table><tr><th>Довжина хвилі</th><td>1–10 км</td></tr><tr><th>Півхвильовий диполь (≈ λ/2)</th><td>0,5–5 км</td></tr></table>
+<h2>Особливості</h2><p>Поверхнева хвиля добре огинає Землю, сигнал передбачуваний. Антени значно коротші за хвилю, тому потрібні котушки узгодження.</p>
+<h2>Застосування</h2><ul><li>сигнали точного часу: DCF77 (Німеччина, 77,5 кГц), MSF (Британія, 60 кГц), WWVB (США, 60 кГц), JJY (Японія, 40 і 60 кГц), ALS162 (Франція, 162 кГц)</li><li>довгохвильове мовлення в Регіоні 1 (148,5–283,5 кГц), поступово згортається</li><li>ненаправлені радіомаяки (NDB)</li><li>аматорська смуга 135,7–137,8 кГц</li></ul>
+<h2>Поширення</h2><figure><div id="prop"></div><figcaption>Основний механізм — поверхнева хвиля. (Схема, не в масштабі.)</figcaption></figure>
+<h2>Джерела</h2><ul>
+<li>Німеччина: <a href="https://www.bundesnetzagentur.de/Frequenzplan">Bundesnetzagentur, Frequenzplan (9 кГц – 3000 ГГц)</a></li><li>Франція: <a href="https://www.anfr.fr/fileadmin/mediatheque/documents/tnrbf/TNRBF_2026-05-26c.pdf">ANFR, TNRBF (таблиця розподілу частот)</a></li><li>Японія: <a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/pdf/n2140000.pdf">総務省, 情報通信白書: застосування за діапазонами</a></li><li>Велика Британія: <a href="https://static.ofcom.org.uk/static/spectrum/fat.html">Ofcom, UK Frequency Allocation Table</a></li><li>США: <a href="https://www.ntia.gov/page/united-states-frequency-allocation-chart">NTIA, United States Frequency Allocation Chart</a></li><li>Міжнародні: <a href="https://www.itu.int/rec/R-REC-V.431-9-202510-I/en">ITU-R V.431-9, назви діапазонів</a></li>
+</ul>
+<script>const N=2,P='ground';
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}">${b}</svg>`,$=(i,h)=>document.getElementById(i).innerHTML=h;
+const t=(x,y,v,an='middle')=>`<text x="${x}" y="${y}" text-anchor="${an}">${v}</text>`,p=(d,s='fg',e='')=>`<path d="${d}" fill="none" stroke="var(--${s})" stroke-width="2" ${e}/>`;
+const X=f=>20+(Math.log10(f)-Math.log10(3))/12*720;
+let b='';[['ELF–ULF',3,3e3],['VLF',3e3,3e4],['LF',3e4,3e5],['MF',3e5,3e6],['HF',3e6,3e7],['VHF',3e7,3e8],['UHF',3e8,3e9],['SHF',3e9,3e10],['EHF',3e10,3e11],['THF',3e11,3e12]].forEach(([n,l,h],i)=>{const on=i===N;b+=`<rect x="${X(l)}" y="20" width="${X(h)-X(l)}" height="34" fill="var(--${on?'b':'a'})" fill-opacity="${on?.75:.14}" stroke="var(--line)"/>`+t((X(l)+X(h))/2,42,n)});
+['3 Гц','3 кГц','3 МГц','3 ГГц','3 ТГц'].forEach((s,i)=>b+=t([20,200,380,560,740][i],72,s,i?i<4?'middle':'end':'start'));
+$('spec',S(760,80,b));
+const ground=p('M0 190Q380 110 760 190'),iono=p('M0 55Q380 -15 760 55','mut','stroke-dasharray="6 4"')+t(380,14,'іоносфера'),ends=t(90,188,'TX')+t(670,188,'RX');
+const D={duct:ground+iono+p('M90 172L150 48L230 154L310 24L380 140L450 24L530 154L610 48L670 172','b')+t(380,185,'хвилевід Земля — іоносфера'),
+ground:ground+iono+p('M90 170Q380 80 670 170','b')+t(380,110,'поверхнева хвиля')+ends,
+mf:ground+iono+p('M90 170Q380 80 670 170','b')+p('M90 170L380 22L670 170','a','stroke-dasharray="7 4"')+t(380,110,'день: поверхнева')+t(530,70,'ніч: іоносферна')+ends,
+sky:ground+iono+p('M90 170L235 34L380 145L525 34L670 170','b')+t(380,188,'стрибки через іоносферу')+ends,
+los:ground+p('M90 130L670 130','b')+p('M90 172V130M670 172V130')+t(380,118,'пряма видимість')+ends,
+sat:ground+iono+p('M90 172L600 40','b')+`<rect x="596" y="28" width="26" height="14" fill="var(--a)"/>`+p('M90 172L330 135','a')+t(660,45,'супутник')+t(340,128,'наземна траса')+t(90,188,'TX'),
+rain:ground+p('M90 140L420 140','b')+p('M420 140L670 140','b','stroke-dasharray="4 8"')+p('M90 172V140M670 172V140')+[0,1,2,3,4,5,6,7].map(i=>p(`M${430+i*25} 80l-10 30`,'a')).join('')+t(520,70,'дощ і гази поглинають')+ends};
+$('prop',S(760,200,D[P]));
+</script></body></html>

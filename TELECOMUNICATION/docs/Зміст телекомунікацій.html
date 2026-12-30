@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Телекомунікації — зміст проєкту</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d2329;--mut:#66707a;--line:#d9d5cc;--acc:#0b6e75}
+@media (prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e6e3dc;--mut:#98a2ab;--line:#2e353c;--acc:#4fc3cb}}
+body{margin:0 auto;max-width:860px;padding:24px 16px 64px;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+h1{margin:0 0 4px;font-size:1.7rem}
+p{color:var(--mut);margin:6px 0}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:180px}
+input,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--fg)}
+details,.leaf{margin-left:18px}
+#tree>details{margin-left:0;border-bottom:1px solid var(--line);padding:8px 0}
+#tree>details>summary{font-weight:650;font-size:1.08rem}
+summary{cursor:pointer}
+.leaf{padding-left:14px}
+.n{color:var(--acc);font-variant-numeric:tabular-nums;margin-right:8px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<h1>Телекомунікації</h1>
+<p>Зміст проєкту. Телекомунікації — це передавання, випромінювання або приймання знаків, сигналів, тексту, зображень, звуків чи відомостей будь-якого роду дротовими, радіо-, оптичними чи іншими електромагнітними системами (за визначенням МСЕ / ITU).</p>
+<p>В українському законодавстві нині вживається термін «електронні комунікації» (Закон № 1089-IX).</p>
+<p>Розділи класифікують галузь за різними ознаками, тому одна технологія може бути в кількох із них.</p>
+<div class="bar"><input id="q" type="search" placeholder="Пошук: LTE, антени, SDR…" aria-label="Пошук"><button id="open">Розгорнути все</button><button id="close">Згорнути</button></div>
+<div id="tree"></div>
+<script>
+const data=`
+Теоретичні основи
+ Теорія інформації
+  Ентропія та пропускна здатність (Шеннон, Найквіст)
+  Кодування джерела та стиснення
+ Сигнали та їх обробка
+  Аналогові, дискретні та цифрові сигнали
+  Спектральний аналіз, фільтрація, дискретизація
+  Цифрова обробка сигналів (DSP)
+ Модуляція
+  Аналогова: AM, FM, PM, SSB
+  Цифрова: ASK, FSK, PSK, QAM
+  Багатонесучі та з розширенням спектра: OFDM, DSSS, FHSS, CSS
+  Імпульсна: PCM, PWM, PPM
+ Завадостійке кодування
+  Блокові коди: Гемінга, Ріда — Соломона, BCH, LDPC
+  Згорткові, турбо- та полярні коди
+ Множинний доступ і мультиплексування
+  FDM / FDMA, TDM / TDMA, CDM / CDMA
+  OFDMA, SDMA і MIMO, WDM
+  Випадковий доступ: ALOHA, CSMA/CD, CSMA/CA
+Середовища передавання
+ Напрямні (дротові)
+  Вита пара
+  Коаксіальний кабель
+  Хвилеводи
+  Лінії електропередавання (PLC)
+ Оптичні
+  Одномодове та багатомодове волокно
+  Атмосферний оптичний зв'язок (FSO)
+  Видиме світло (Li-Fi) та інфрачервоний зв'язок
+ Радіоканал
+  Поверхнева, іоносферна та тропосферна хвилі
+  Пряма видимість, відбиття, дифракція, завмирання
+ Інші середовища
+  Підводний акустичний зв'язок (суміжна галузь, не електромагнітна)
+  Квантовий канал
+Радіочастотний спектр (діапазони ITU)
+ ELF, SLF, ULF — нижче 3 кГц
+ VLF — 3–30 кГц
+ LF — 30–300 кГц
+ MF — 300 кГц – 3 МГц
+ HF — 3–30 МГц
+ VHF — 30–300 МГц
+ UHF — 300 МГц – 3 ГГц
+ SHF — 3–30 ГГц
+ EHF — 30–300 ГГц
+ THF — 300 ГГц – 3 ТГц
+ Регулювання спектра: розподіл, ліцензування, безліцензійні смуги (ISM)
+Радіозв'язок і бездротові системи
+ Мобільний (стільниковий) зв'язок
+  1G, 2G (GSM, CDMA), 3G (UMTS)
+  4G (LTE), 5G (NR), перспективний 6G
+ Бездротові локальні та персональні мережі
+  Wi-Fi (IEEE 802.11)
+  Bluetooth, Zigbee, Thread, UWB, NFC
+ Далекодійні малопотужні мережі (LPWAN)
+  LoRaWAN, NB-IoT, LTE-M, Sigfox
+ Фіксований радіозв'язок
+  Радіорелейні лінії
+  Фіксований бездротовий доступ (FWA)
+ Професійний рухомий зв'язок
+  Аналогові радіостанції, DMR, TETRA, P25
+ Аматорський радіозв'язок
+  Телефонія, телеграфія (CW), цифрові види (FT8, APRS)
+ Морський та авіаційний зв'язок
+  GMDSS, AIS
+  ACARS, VDL, ADS-B
+Супутниковий і космічний зв'язок
+ Орбіти: GEO, MEO, LEO, HEO
+ Фіксована та мобільна супутникові служби
+ Супутникове мовлення
+ Супутниковий інтернет і прямий зв'язок із телефоном
+ Дальній космічний зв'язок і телеметрія
+Мовлення (один до багатьох)
+ Радіомовлення: AM, FM, DAB+, DRM
+ Телебачення: DVB-T2, DVB-S2, DVB-C, ATSC
+ Кабельне телебачення, IPTV, потокове відео
+ Системи оповіщення населення
+Комунікаційні мережі
+ За охопленням
+  NFC, PAN, LAN, MAN, WAN
+ За топологією
+  Точка — точка, шина, зірка, кільце, дерево, комірчаста (mesh)
+ За способом комутації
+  Комутація каналів
+  Комутація пакетів і повідомлень
+ За рівнем інфраструктури
+  Мережа доступу: xDSL, DOCSIS, PON / FTTx
+  Транспортна (магістральна): SDH, OTN, DWDM, підводні кабелі
+  Ядро мережі
+ Моделі та протоколи
+  OSI та TCP/IP
+  Ethernet, IP, MPLS, TCP, UDP, QUIC
+  Маршрутизація: OSPF, BGP
+ Сучасні архітектури
+  SDN, NFV, хмарні та периферійні обчислення, CDN, IoT
+Телефонія та передавання повідомлень
+ Фіксована телефонна мережа (PSTN), ISDN
+ IP-телефонія: VoIP, SIP, RTP, VoLTE, VoNR
+ Текстові повідомлення: телеграф, телекс, факс, SMS / MMS, месенджери
+ Відеозв'язок і конференції
+Радіовизначення та дистанційне вимірювання (суміжні галузі)
+ Супутникова навігація: GPS, Galileo, GLONASS, BeiDou
+ Радіонавігація: VOR, DME, ILS
+ Радіолокація
+ Телеметрія та телекерування
+Апаратура та електроніка
+ Антени та фідери
+  Диполь, штир, Yagi, параболічна, патч, фазовані решітки
+  Узгодження, КСХ, поляризація, підсилення
+ Радіотракт
+  Передавачі, приймачі, трансивери
+  Підсилювачі, змішувачі, генератори, фільтри
+ Програмно-визначене радіо (SDR)
+ Мережеве обладнання: комутатори, маршрутизатори, модеми
+ Вимірювання: аналізатор спектра, векторний аналізатор кіл (VNA), осцилограф, рефлектометр (OTDR)
+ Електроживлення, заземлення, блискавкозахист
+ Електромагнітна сумісність (EMC)
+Безпека та надійність
+ Шифрування та автентифікація
+ Захист мереж і абонентів
+ Перешкоди, спуфінг і захист від них
+ Резервування, доступність, якість обслуговування (QoS / QoE)
+Стандарти, регулювання та економіка
+ Міжнародні організації: ITU, 3GPP, IEEE, IETF, ETSI
+ Регулятор в Україні: НКЕК
+ Ліцензії, частоти, нумерація
+ Оператори, тарифи, взаємоз'єднання
+Класифікація за характером зв'язку
+ За напрямом: симплекс, напівдуплекс, дуплекс
+ За адресацією: unicast, multicast, broadcast, anycast
+ За мобільністю: фіксований, рухомий
+ За типом інформації: голос, дані, зображення, відео, мультимедіа
+ За часом: синхронний (реального часу), асинхронний
+Історія та перспективи
+ Оптичний і електричний телеграф, телефон, радіо
+ Цифровізація, інтернет, мобільна революція
+ 6G, квантовий зв'язок, міжсупутникові лазерні лінії, інтеграція наземних і супутникових мереж
+`;
+const tree=document.getElementById('tree'),stack=[{el:tree,num:''}];
+const lines=data.split('\n').filter(l=>l.trim());
+lines.forEach((l,i)=>{
+ const d=l.length-l.trimStart().length;
+ stack.length=d+1;
+ const p=stack[d];p.c=(p.c||0)+1;
+ const num=p.num+p.c+'.';
+ const next=lines[i+1]||'';
+ const parent=next.length-next.trimStart().length>d;
+ const el=document.createElement(parent?'details':'div');
+ el.id='s'+num.slice(0,-1);
+ const head=parent?el.appendChild(document.createElement('summary')):el;
+ if(!parent)el.className='leaf';
+ const n=document.createElement('span');n.className='n';n.textContent=num;
+ head.append(n,l.trim());
+ const num1=num.slice(0,-1);
+ const s4=['Стільникова мережа','Wi-Fi та персональні мережі','LPWAN','Фіксовані лінії','Професійні радіомережі','Радіоаматори','Морські та авіаційні системи'];
+ const s5=['Орбіти','Супутникові служби','Супутникове мовлення','Супутниковий інтернет і телефон','Дальній космос'];
+ const s6=['Радіомовлення','Телебачення','Кабельне та IPTV','Оповіщення населення'];
+ const s7=['Мережі за охопленням','Топології','Комутація','Інфраструктура мереж','Моделі та протоколи','Сучасні архітектури'];
+ const s3=['ELF SLF ULF', 'VLF', 'LF', 'MF', 'HF', 'VHF', 'UHF', 'SHF', 'EHF', 'THF', 'Регулювання спектра'];
+ if(/^(1\.[1-5]|2\.[1-4]|3\.([1-9]|1[01])|4\.[1-7]|5\.[1-5]|6\.[1-4]|7\.[1-6])$/.test(num1)){const a=document.createElement('a');a.href=num1+' '+(num1.startsWith('3.')?s3[p.c-1]:num1.startsWith('4.')?s4[p.c-1]:num1.startsWith('5.')?s5[p.c-1]:num1.startsWith('6.')?s6[p.c-1]:num1.startsWith('7.')?s7[p.c-1]:l.trim())+'.html';a.textContent=' відкрити →';a.style.color='var(--acc)';head.append(a);}
+ p.el.appendChild(el);
+ stack[d+1]={el,num};
+});
+const all=()=>tree.querySelectorAll('details');
+document.getElementById('open').onclick=()=>all().forEach(d=>d.open=true);
+document.getElementById('close').onclick=()=>all().forEach(d=>d.open=false);
+function filter(node,s,inside){
+ let any=false;
+ for(const c of node.children){
+  if(c.tagName==='SUMMARY')continue;
+  const own=(c.tagName==='DETAILS'?c.firstChild:c).textContent.toLowerCase().includes(s);
+  const sub=c.tagName==='DETAILS'&&filter(c,s,inside||own);
+  c.hidden=!(inside||own||sub);
+  if(c.tagName==='DETAILS')c.open=!!s&&sub;
+  any=any||own||sub;
+ }
+ return any;
+}
+document.getElementById('q').oninput=e=>filter(tree,e.target.value.trim().toLowerCase(),false);
+</script>
+</body>
+</html>
